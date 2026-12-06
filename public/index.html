@@ -1,0 +1,1797 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080f">
+<title>ABDUL X TECH APIs</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+:root{--bg:#07080f;--bg2:#0d0f1c;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--line:rgba(255,255,255,.09);--tx:#f3f4fb;--mu:#9a9dba;--ac:#8b7bff;--ac2:#3fc7ff;--ok:#2fd18b;--bad:#ff6b7a;--warn:#f5c542;--code:#0a0b14;--sh:0 10px 40px rgba(0,0,0,.35);--r:20px}
+[data-theme=light]{--bg:#f4f5fb;--bg2:#fff;--glass:rgba(255,255,255,.75);--glass2:rgba(20,20,60,.06);--line:rgba(20,20,60,.12);--tx:#13142a;--mu:#5e6180;--ac:#6a56f5;--ac2:#0891d1;--code:#f0f1f9;--sh:0 10px 40px rgba(60,60,120,.12)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;min-height:100vh;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;animation:fl 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vmax;height:46vmax;background:var(--ac);top:-18vmax;left:-12vmax}
+.bg i:nth-child(2){width:38vmax;height:38vmax;background:var(--ac2);bottom:-16vmax;right:-10vmax;animation-delay:-6s}
+[data-theme=light] .bg i{opacity:.16}
+@keyframes fl{to{transform:translate(6vmax,4vmax) scale(1.12)}}
+.hide{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.3px;cursor:pointer;font-size:16px}
+.logo b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:18px;box-shadow:0 6px 20px color-mix(in srgb,var(--ac) 50%,transparent)}
+.dnav{display:flex;gap:4px;margin-left:auto}
+.dnav a{padding:8px 14px;border-radius:12px;color:var(--mu);font-weight:600;font-size:14px;cursor:pointer;transition:.15s}
+.dnav a:hover{color:var(--tx);background:var(--glass)}.dnav a.a{color:var(--tx);background:var(--glass2)}
+.ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--tx);cursor:pointer;font-size:16px;display:grid;place-items:center}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tabbar a{flex:1;text-align:center;color:var(--mu);font-size:11px;font-weight:600;padding:6px 0;cursor:pointer;border-radius:12px}
+.tabbar a i{display:block;font-style:normal;font-size:20px;margin-bottom:1px}.tabbar a.a{color:var(--ac)}
+@media(max-width:760px){.tabbar{display:flex}.dnav{display:none}header .ib{margin-left:auto}}
+section.view{padding:30px 0;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.04;letter-spacing:-1.5px;font-weight:800}
+h2{font-size:clamp(26px,4.5vw,34px);letter-spacing:-.8px;font-weight:800}
+h3{font-size:16px;font-weight:700}
+.grad{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mu{color:var(--mu)}.sub{color:var(--mu);margin-top:6px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pad{padding:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--glass);padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:700;color:var(--mu)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pu 2s infinite}
+.dot.off{background:var(--bad);animation:none}
+@keyframes pu{70%{box-shadow:0 0 0 8px transparent}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 40%,transparent);transition:transform .12s,opacity .12s;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.55;pointer-events:none}
+.btn.ghost{background:var(--glass);color:var(--tx);box-shadow:none;border:1px solid var(--line)}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:11px}.btn.full{width:100%}
+.hero{padding:34px 0 10px}.hero p{max-width:560px;margin:18px 0 26px;font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:34px}
+.stat{padding:16px 18px}.stat b{display:block;font-size:30px;letter-spacing:-1px;font-weight:800}.stat span{color:var(--mu);font-size:13px;font-weight:600}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+.cat{padding:16px;cursor:pointer;transition:.15s}.cat:hover{transform:translateY(-3px);border-color:var(--ac)}
+.cat .ic{font-size:24px;display:block;margin-bottom:8px}.cat b{text-transform:capitalize}.cat small{display:block;color:var(--mu)}
+.sec{margin-top:34px;display:flex;align-items:end;justify-content:space-between}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:18px -18px 14px;padding:2px 18px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--mu);font-weight:700;font-size:13px;cursor:pointer;text-transform:capitalize;transition:.15s}
+.chip.a{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.sbar{display:flex;gap:10px;align-items:center}
+.sbar .cnt{min-width:54px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--ac);font-weight:800}
+input,select{width:100%;background:var(--code);border:1px solid var(--line);color:var(--tx);border-radius:13px;padding:13px 14px;font-size:15px;font-family:inherit;outline:0;transition:border .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--mu);margin:14px 0 6px}
+.irow{display:flex;gap:8px}
+.tool{margin-top:10px;overflow:hidden;transition:border-color .15s}
+.tool.open{border-color:var(--ac)}
+.th{display:flex;align-items:center;gap:13px;padding:14px 16px;cursor:pointer}
+.th:hover{background:var(--glass)}
+.ti{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--glass2);flex:none}
+.tt{flex:1;min-width:0}.tt b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt small{font-family:ui-monospace,Menlo,monospace;color:var(--mu);font-size:12.5px}
+.badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;background:var(--glass2);color:var(--mu);text-transform:uppercase;letter-spacing:.4px}
+.star{background:0;border:0;font-size:20px;color:var(--mu);cursor:pointer;padding:4px}.star.on{color:var(--warn)}
+.caret{color:var(--mu);transition:transform .2s}.tool.open .caret{transform:rotate(90deg)}
+.tp{padding:2px 18px 20px;border-top:1px solid var(--line);animation:in .25s ease}
+.tp .d{color:var(--mu);font-size:14px;margin:14px 0 2px}
+.reqline{margin-top:14px;display:flex;gap:8px;align-items:center;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px}
+.reqline code{flex:1;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ac2);overflow-wrap:anywhere}
+.out{margin-top:18px}
+.out .ph{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mu);font-size:14px}
+.sk{height:14px;border-radius:8px;margin-top:10px;background:linear-gradient(90deg,var(--glass),var(--glass2),var(--glass));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.media{margin-top:4px}.media h4,.rh h4{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--mu);margin:0 0 8px}
+.media audio,.media video{width:100%;border-radius:12px;display:block}
+.media video{max-height:420px;background:#000}
+.media img.res{max-width:100%;border-radius:14px;display:block}
+.info{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.info img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;flex:none}
+.info b{display:block;font-size:15px;line-height:1.3}.info span{color:var(--mu);font-size:13px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+a.btn{text-decoration:none}
+.note{font-size:13px;color:var(--mu);margin-top:8px}
+.rh{margin-top:18px}
+.rhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.st{font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:8px}
+.st.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.st.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.rhead .m{font-size:12.5px;color:var(--mu);font-weight:600}
+.rhead .btn{margin-left:auto}
+pre.json{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto}
+pre.json .k{color:#7aa2ff}pre.json .s{color:#7ee0a5}pre.json .n{color:#ffb86b}pre.json .b{color:#ff7ab2}
+[data-theme=light] pre.json .k{color:#2a5bd7}[data-theme=light] pre.json .s{color:#0f8a4f}[data-theme=light] pre.json .n{color:#b85c00}[data-theme=light] pre.json .b{color:#c0267a}
+.tabs{display:flex;gap:4px;background:var(--glass);border:1px solid var(--line);padding:4px;border-radius:12px;width:max-content;max-width:100%;overflow-x:auto;margin:14px 0 10px}
+.tabs span{padding:7px 14px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mu);cursor:pointer;white-space:nowrap}.tabs span.a{background:var(--glass2);color:var(--tx)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--mu);font-size:12px;letter-spacing:.5px}
+td code{font-family:ui-monospace,monospace;color:var(--ac2)}
+.drow{display:flex;gap:12px;align-items:center;padding:13px 16px;cursor:pointer;border-top:1px solid var(--line)}.drow:first-child{border-top:0}.drow:hover{background:var(--glass)}
+.meth{font-size:11px;font-weight:800;color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent);padding:4px 8px;border-radius:7px}
+.bar{height:8px;border-radius:99px;background:var(--glass2);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px;transition:width .6s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.two{grid-template-columns:1fr}}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:50}#toast.show{opacity:1;transform:translate(-50%,0)}
+.back{display:inline-flex;gap:6px;color:var(--mu);font-weight:700;cursor:pointer;margin-bottom:12px;font-size:14px}.back:hover{color:var(--tx)}
+@media(max-width:520px){.info img{width:88px}.th{padding:12px}.badge.hm{display:none}}
+
+.lockbox{max-width:460px;margin:48px auto;padding:26px 22px}
+.lockbox h2{font-size:24px;margin-bottom:8px}
+.lockerr{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.km-msg{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600}
+.km-msg.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.km-msg.err{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.kcard{padding:16px;margin-top:12px;transition:border-color .15s}
+.kcard.editing{border-color:var(--ac)}
+.khead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.khead-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.khead b{font-size:16px;word-break:break-word}
+.st.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.kcode{margin-top:10px;display:flex;gap:8px;align-items:center;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.kcode code{flex:1;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--ac2);overflow-wrap:anywhere}
+.kmeta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--mu)}
+.knotes{margin-top:8px;font-size:13px;color:var(--tx);opacity:.88;word-break:break-word}
+.kedit{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.btn.danger{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad);box-shadow:none;border:1px solid color-mix(in srgb,var(--bad) 38%,transparent)}
+.chkrow{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;color:var(--tx);cursor:pointer}
+.chkrow input{width:auto;padding:0;margin:0;accent-color:var(--ac)}
+textarea{width:100%;background:var(--code);border:1px solid var(--line);color:var(--tx);border-radius:13px;padding:11px 14px;font-size:14px;font-family:inherit;outline:0;resize:vertical;min-height:68px}
+textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+.ex-chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ex-step{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--code);border:1px solid var(--line);font-size:13px;font-weight:700}
+.ex-step .ord{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:12px}
+.ex-step button{background:var(--glass);border:1px solid var(--line);color:var(--tx);border-radius:7px;padding:2px 7px;font-size:12px;cursor:pointer}
+.ex-step button:disabled{opacity:.35;cursor:not-allowed}
+.ex-arrow{color:var(--mu);font-weight:800}
+.ex-prov{padding:16px;margin-top:12px}
+.ex-subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.yt-dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--mu);box-shadow:0 0 8px currentColor}
+.yt-dot.ok{background:var(--ok);color:var(--ok)}
+.yt-dot.warn{background:var(--warn);color:var(--warn)}
+.yt-dot.bad{background:var(--bad);color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i></div>
+
+<header class="top"><div class="wrap">
+  <div class="logo" onclick="if(appUnlocked)nav('home')"><b>⚡</b><span>ABDUL X TECH</span></div>
+  <nav class="dnav" id="dnav">
+    <a data-v="home" onclick="nav('home')">Home</a>
+    <a data-v="tools" onclick="nav('tools')">Tools</a>
+    <a data-v="docs" onclick="nav('docs')">API Docs</a>
+    <a data-v="connect" onclick="nav('connect')">Connect</a>
+    <a data-v="dash" onclick="nav('dash')">Dashboard</a>
+    <a data-v="external" onclick="nav('external')">External APIs</a>
+    <a data-v="keys" onclick="nav('keys')">API Keys</a>
+    <a data-v="owner" onclick="nav('owner')">Owner</a>
+  </nav>
+  <button class="ib hide" id="extHeaderBtn" onclick="nav('external')" title="External APIs & YouTube Cookies">🌐</button>
+  <button class="ib hide" id="keysHeaderBtn" onclick="nav('keys')" title="API Keys Manager">🔑</button>
+  <button class="ib hide" id="lockBtn" onclick="logoutOwner()" title="Logout Owner Session">🚪</button>
+  <button class="ib" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">☾</button>
+</div></header>
+
+<section class="wrap hide" id="v_lock">
+  <div class="card lockbox">
+    <span class="pill"><span class="dot" id="ldot"></span><span id="ltxt">Checking server...</span></span>
+    <h2 style="margin-top:16px">🔐 Owner Menu Login</h2>
+    <p class="mu" style="font-size:14px;margin-bottom:14px">Ye <strong>ABDUL X TECH API</strong> private owner panel hai. Login karne ke liye apna <code>OWNER_MENU_PASSWORD</code> darj karein (API key ki zaroorat nahi).</p>
+    <label for="lockPass">OWNER MENU PASSWORD</label>
+    <input id="lockPass" type="password" autocomplete="current-password" placeholder="Enter OWNER_MENU_PASSWORD" onkeydown="if(event.key==='Enter')loginOwner()">
+    <button class="btn full" style="margin-top:14px" id="unlockBtn" onclick="loginOwner()">Login to Owner Panel ›</button>
+    <div id="lockErr" class="lockerr hide"></div>
+    <div class="acts" style="margin-top:16px;justify-content:flex-end">
+      <a class="btn ghost sm" href="/health" target="_blank">Health JSON</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap hide" id="appMain">
+<section class="view" id="v_home">
+  <div class="hero">
+    <span class="pill"><span class="dot" id="sdot"></span><span id="stxt">Checking status...</span></span>
+    <h1 style="margin-top:20px">Build faster with <span class="grad">ABDUL X TECH</span> APIs.</h1>
+    <p class="mu"><span id="tot">94</span> ready-to-use endpoints for downloading, searching, AI, image cards, Islamic tools and utilities. Open a tool, test it live, see the real JSON response.</p>
+    <div class="cta"><button class="btn" onclick="nav('tools')">Open Tools ›</button><button class="btn ghost" onclick="nav('docs')">Read API Docs</button></div>
+  </div>
+  <div class="stats">
+    <div class="card stat"><b class="grad" id="h_n">0</b><span>Endpoints</span></div>
+    <div class="card stat"><b id="h_c">0</b><span>Categories</span></div>
+    <div class="card stat"><b id="h_r">0</b><span>Requests served</span></div>
+    <div class="card stat"><b id="h_p">-</b><span>API latency</span></div>
+  </div>
+  <div class="sec"><h2 style="font-size:22px">Browse by category</h2></div>
+  <div class="cats" id="h_cats"></div>
+</section>
+
+<section class="view hide" id="v_tools">
+  <h2>Tools</h2><p class="sub">Tap a tool, enter your input and test the real function. The response shows below as JSON.</p>
+  <div class="chips" id="tchips"></div>
+  <div class="sbar"><input id="tq" placeholder="Search tools...  ( press / )" oninput="tfilter()"><div class="cnt" id="tcnt">0</div></div>
+  <div id="tlist"></div>
+</section>
+
+<section class="view hide" id="v_docs">
+  <div id="docs_list">
+    <h2>API Docs</h2><p class="sub">Every endpoint, its parameters and ready-to-copy code.</p>
+    <div class="sbar" style="margin-top:18px"><input id="dq" placeholder="Search endpoints..." oninput="docsDraw()"><div class="cnt" id="dcnt">0</div></div>
+    <div class="card" style="margin-top:14px;overflow:hidden" id="dlist"></div>
+  </div>
+  <div id="docs_one" class="hide"></div>
+</section>
+
+<section class="view hide" id="v_connect">
+  <h2>Connect a bot</h2><p class="sub">Link any WhatsApp MD bot to this API in under a minute.</p>
+  <div class="card pad" style="margin-top:16px"><h3>Your API</h3>
+    <label>BASE URL</label><div class="reqline" style="margin-top:0"><code id="c_url"></code><button class="btn ghost sm" onclick="cp($('c_url').textContent)">Copy</button></div>
+    <label>BOT API KEY (select or paste a key for copy-ready snippets)</label><input id="c_key" placeholder="abdul_api_... (create one in API Keys tab)" oninput="ls.set('axt_key',this.value.trim());connectDraw()">
+    <div class="acts"><button class="btn sm" onclick="testConn()">Test connection</button><button class="btn ghost sm" onclick="nav('keys')">🔑 Create / Manage Keys</button></div>
+    <div id="c_res" class="note"></div>
+  </div>
+  <div class="card pad" style="margin-top:14px"><h3>1. Abdul MD (this bot)</h3>
+    <p class="mu" style="font-size:14px;margin:6px 0 4px">Add these 2 variables in the bot's Railway service (or .env), then restart. Dead provider commands are redirected to this API and all new tools appear as commands.</p>
+    <pre class="json" id="c_env"></pre><div class="acts"><button class="btn ghost sm" onclick="cp($('c_env').textContent)">Copy variables</button></div>
+  </div>
+  <div class="card pad" style="margin-top:14px"><h3>2. Any other MD bot</h3>
+    <p class="mu" style="font-size:14px;margin:6px 0 4px">Use the base URL wherever the bot asks for an API. Any parameter name works (q, text, prompt, url, link, query...). The key can be sent as <code>apikey</code>, <code>api_key</code>, <code>key</code>, <code>x-api-key</code> header or Bearer token.</p>
+    <pre class="json" id="c_gen"></pre><div class="acts"><button class="btn ghost sm" onclick="cp($('c_gen').textContent)">Copy example</button></div>
+  </div>
+  <div class="card pad" style="margin-top:14px"><h3>Provider-style routes that work here</h3>
+    <p class="mu" style="font-size:14px;margin:6px 0 8px">Bots that call routes like <code>/faa/tohijab</code> or <code>/ai/gpt4o</code> work against this API too. Examples:</p>
+    <div id="c_alias" class="mu" style="font-size:13px;overflow-wrap:anywhere"></div>
+  </div>
+</section>
+
+<section class="view hide" id="v_dash">
+  <h2>Dashboard</h2><p class="sub">Live usage since the last server restart.</p>
+  <div class="stats" id="d_stats"></div>
+  <div class="card pad" style="margin-top:14px"><h3>Most used endpoints</h3><div id="d_top" class="mu" style="margin-top:10px">No requests yet.</div></div>
+  <div class="card pad" style="margin-top:14px"><h3>Endpoints by category</h3><div id="d_cat" style="margin-top:6px"></div></div>
+  <div class="card pad" style="margin-top:14px"><h3>Tool status</h3><div id="d_ready" class="mu" style="margin-top:8px">Loading…</div></div>
+  <div class="card pad" style="margin-top:14px"><h3>Provider health</h3><div class="acts" style="margin:8px 0"><button class="btn sm" onclick="dashHealth(true)">Check now</button></div><div id="d_health" class="mu">Not checked yet.</div></div>
+  <div class="card pad" style="margin-top:14px"><h3>Recent requests</h3><div id="d_req" class="mu" style="margin-top:8px">No requests yet.</div></div>
+</section>
+
+<section class="view hide" id="v_keys">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>
+      <h2>🔑 API Keys Manager</h2>
+      <p class="sub">Create, save, view, edit, rotate, enable/disable, and delete API keys. Saved persistently on the server.</p>
+    </div>
+    <button class="btn ghost sm" onclick="logoutOwner()">🚪 Logout</button>
+  </div>
+
+  <div id="km_panel">
+    <div class="stats" id="km_stats" style="margin-top:16px"></div>
+
+    <div class="card pad" style="margin-top:14px">
+      <h3>➕ Create &amp; Save New API Key</h3>
+      <div class="two">
+        <div>
+          <label for="km_new_name">KEY NAME *</label>
+          <input id="km_new_name" maxlength="64" placeholder="e.g. Abdul MD Bot, Client 1" onkeydown="if(event.key==='Enter')kmCreate()">
+        </div>
+        <div>
+          <label for="km_new_rl">RATE LIMIT (REQ / MIN)</label>
+          <input id="km_new_rl" type="number" min="1" max="10000" value="60" placeholder="60">
+        </div>
+      </div>
+      <label for="km_new_key">API KEY VALUE (optional — leave blank to auto-generate)</label>
+      <div class="irow">
+        <input id="km_new_key" autocomplete="off" maxlength="128" placeholder="abdul_api_... (auto-generated if blank)">
+        <button class="btn ghost sm" type="button" onclick="kmGenInput('km_new_key')">🎲 Generate</button>
+      </div>
+      <div class="two">
+        <div>
+          <label for="km_new_exp">EXPIRES AT (optional)</label>
+          <input id="km_new_exp" type="datetime-local">
+        </div>
+        <div>
+          <label for="km_new_notes">NOTES (optional)</label>
+          <input id="km_new_notes" maxlength="300" placeholder="Owner, bot name, purpose...">
+        </div>
+      </div>
+      <div class="acts" style="margin-top:14px">
+        <button class="btn sm" id="km_create_btn" onclick="kmCreate()">+ Create &amp; Save Key</button>
+        <button class="btn ghost sm" type="button" onclick="kmResetCreate()">Clear</button>
+      </div>
+      <div id="km_action_msg" class="km-msg hide"></div>
+    </div>
+
+    <div class="card pad" style="margin-top:14px">
+      <div class="khead">
+        <h3>Saved API Keys</h3>
+        <div class="acts" style="margin-top:0">
+          <button class="btn ghost sm" type="button" onclick="kmToggleRevealAll()" id="km_reveal_all_btn">👁️ See All</button>
+          <button class="btn ghost sm" type="button" onclick="kmRefresh()">↻ Refresh</button>
+          <button class="btn ghost sm" type="button" onclick="kmExportJson()">⬇ Save Backup</button>
+          <button class="btn ghost sm" type="button" onclick="kmCopyEnv()">📋 Copy .env</button>
+        </div>
+      </div>
+      <div class="chips" id="km_chips" style="margin:12px -18px 10px"></div>
+      <div class="sbar">
+        <input id="km_q" placeholder="Search by name, notes, or key..." oninput="kmRenderList()">
+        <div class="cnt" id="km_cnt">0</div>
+      </div>
+      <div id="km_list" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card pad" style="margin-top:14px" id="km_env_box">
+      <h3>Railway Environment Keys (<code>API_KEYS</code>)</h3>
+      <p class="mu" style="font-size:13px;margin:4px 0 10px">Read-only keys loaded from your server <code>API_KEYS</code> variable. Edit or remove these in Railway Variables.</p>
+      <div id="km_env_list" class="mu" style="font-size:13px">None configured.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view hide" id="v_external">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>
+      <h2>🌐 External APIs &amp; Cookies</h2>
+      <p class="sub">AI fallback chain (Gemini → Groq → OpenRouter), external provider keys, custom outside APIs, aur merged YouTube Cookies Manager.</p>
+    </div>
+    <button class="btn ghost sm" type="button" onclick="extRefresh()">↻ Refresh</button>
+  </div>
+
+  <div class="ex-subtabs" id="ex_subtabs">
+    <button class="chip a" data-es="ai" type="button" onclick="extSub('ai')">🤖 AI Fallback (Gemini → Groq → OpenRouter)</button>
+    <button class="chip" data-es="custom" type="button" onclick="extSub('custom')">🔌 External APIs</button>
+    <button class="chip" data-es="cookies" type="button" onclick="extSub('cookies')">🍪 YouTube Cookies</button>
+  </div>
+
+  <!-- SUB-TAB 1: AI FALLBACK CHAIN -->
+  <div id="ex_sec_ai">
+    <div class="card pad" style="margin-top:14px">
+      <div class="khead">
+        <div>
+          <h3>⚡ Auto AI Fallback Priority</h3>
+          <p class="mu" style="font-size:13px;margin-top:4px">Agar #1 fail ho ya quota khatam ho to automatically #2 try hoga, phir #3. Multiple keys comma/newline se daal sakte hain.</p>
+        </div>
+        <button class="btn sm" id="ex_test_chain_btn" type="button" onclick="extTestAi('chain')">🧪 Test Full Chain</button>
+      </div>
+      <div class="ex-chain" id="ex_order_bar"></div>
+      <div id="ex_ai_test_out" class="km-msg hide"></div>
+    </div>
+
+    <div class="card ex-prov">
+      <div class="khead">
+        <div class="khead-l">
+          <b>1. Google Gemini</b>
+          <span id="ex_st_gemini" class="st bad">NOT SET</span>
+        </div>
+        <div class="acts" style="margin-top:0">
+          <label class="chkrow" style="margin-top:0"><input type="checkbox" id="ex_en_gemini" checked> Enabled</label>
+          <button class="btn ghost sm" type="button" onclick="extToggleEye('ex_key_gemini',this)">👁️ See</button>
+          <button class="btn ghost sm" type="button" onclick="extTestAi('gemini')">🧪 Test</button>
+        </div>
+      </div>
+      <label for="ex_key_gemini">GEMINI API KEY(S) (aistudio.google.com — comma separated for key rotation)</label>
+      <input id="ex_key_gemini" type="password" autocomplete="off" placeholder="AIzaSy... (or key1, key2)">
+      <div class="two">
+        <div>
+          <label for="ex_mod_gemini">CHAT MODEL</label>
+          <input id="ex_mod_gemini" placeholder="gemini-2.5-flash">
+        </div>
+        <div>
+          <label for="ex_img_gemini">PHOTO EDIT MODEL</label>
+          <input id="ex_img_gemini" placeholder="gemini-2.5-flash-image">
+        </div>
+      </div>
+    </div>
+
+    <div class="card ex-prov">
+      <div class="khead">
+        <div class="khead-l">
+          <b>2. Groq</b>
+          <span id="ex_st_groq" class="st bad">NOT SET</span>
+        </div>
+        <div class="acts" style="margin-top:0">
+          <label class="chkrow" style="margin-top:0"><input type="checkbox" id="ex_en_groq" checked> Enabled</label>
+          <button class="btn ghost sm" type="button" onclick="extToggleEye('ex_key_groq',this)">👁️ See</button>
+          <button class="btn ghost sm" type="button" onclick="extTestAi('groq')">🧪 Test</button>
+        </div>
+      </div>
+      <label for="ex_key_groq">GROQ API KEY(S) (console.groq.com — comma separated for key rotation)</label>
+      <input id="ex_key_groq" type="password" autocomplete="off" placeholder="gsk_... (or key1, key2)">
+      <div class="two">
+        <div>
+          <label for="ex_mod_groq">GPT / DEFAULT MODEL</label>
+          <input id="ex_mod_groq" placeholder="openai/gpt-oss-120b">
+        </div>
+        <div>
+          <label for="ex_llama_groq">LLAMA / FAST MODEL</label>
+          <input id="ex_llama_groq" placeholder="llama-3.3-70b-versatile">
+        </div>
+      </div>
+    </div>
+
+    <div class="card ex-prov">
+      <div class="khead">
+        <div class="khead-l">
+          <b>3. OpenRouter</b>
+          <span id="ex_st_openrouter" class="st bad">NOT SET</span>
+        </div>
+        <div class="acts" style="margin-top:0">
+          <label class="chkrow" style="margin-top:0"><input type="checkbox" id="ex_en_openrouter" checked> Enabled</label>
+          <button class="btn ghost sm" type="button" onclick="extToggleEye('ex_key_openrouter',this)">👁️ See</button>
+          <button class="btn ghost sm" type="button" onclick="extTestAi('openrouter')">🧪 Test</button>
+        </div>
+      </div>
+      <label for="ex_key_openrouter">OPENROUTER API KEY(S) (openrouter.ai — comma separated for key rotation)</label>
+      <input id="ex_key_openrouter" type="password" autocomplete="off" placeholder="sk-or-v1-... (or key1, key2)">
+      <div class="two">
+        <div>
+          <label for="ex_mod_openrouter">CHAT MODEL</label>
+          <input id="ex_mod_openrouter" placeholder="openrouter/auto">
+        </div>
+        <div>
+          <label for="ex_vis_openrouter">VISION / OCR FALLBACK MODEL</label>
+          <input id="ex_vis_openrouter" placeholder="google/gemini-2.0-flash-001">
+        </div>
+      </div>
+    </div>
+
+    <div class="acts" style="margin-top:14px">
+      <button class="btn" id="ex_save_ai_btn" type="button" onclick="extSaveAi()">💾 Save AI Keys &amp; Fallback Order</button>
+    </div>
+    <div id="ex_ai_msg" class="km-msg hide"></div>
+  </div>
+
+  <!-- SUB-TAB 2: EXTERNAL PROVIDER KEYS & CUSTOM EXTERNAL APIS -->
+  <div id="ex_sec_custom" class="hide">
+    <div class="card pad" style="margin-top:14px">
+      <h3>➕ Add External API (Outside API Integration)</h3>
+      <p class="mu" style="font-size:13px;margin-top:4px">Bahir se koi bhi external API add karein. Save karne ke baad woh turant <code>/api/&lt;name&gt;</code> aur <code>/api/ext/&lt;name&gt;</code> par live ho jayegi.</p>
+      <div class="two">
+        <div>
+          <label for="ex_c_name">ENDPOINT NAME *</label>
+          <input id="ex_c_name" maxlength="32" placeholder="e.g. myapi, stalker2">
+        </div>
+        <div>
+          <label for="ex_c_title">TITLE</label>
+          <input id="ex_c_title" maxlength="64" placeholder="e.g. My Custom External API">
+        </div>
+      </div>
+      <label for="ex_c_url">EXTERNAL URL TEMPLATE * (use {q} or any {param}, optional {key})</label>
+      <input id="ex_c_url" placeholder="https://api.example.com/v1/search?q={q}">
+      <div class="two">
+        <div>
+          <label for="ex_c_method">METHOD</label>
+          <select id="ex_c_method"><option value="GET">GET</option><option value="POST">POST</option></select>
+        </div>
+        <div>
+          <label for="ex_c_auth">AUTH TYPE</label>
+          <select id="ex_c_auth" onchange="extAuthHint()">
+            <option value="none">None / URL {key}</option>
+            <option value="query">Query Param (?apikey=...)</option>
+            <option value="header">Header (x-api-key)</option>
+            <option value="bearer">Authorization: Bearer</option>
+          </select>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <label for="ex_c_authname">AUTH PARAM / HEADER NAME</label>
+          <input id="ex_c_authname" value="apikey" placeholder="apikey or x-api-key">
+        </div>
+        <div>
+          <label for="ex_c_key">EXTERNAL API KEY (optional)</label>
+          <input id="ex_c_key" type="password" autocomplete="off" placeholder="Optional secret key">
+        </div>
+      </div>
+      <label for="ex_c_desc">DESCRIPTION (optional)</label>
+      <input id="ex_c_desc" maxlength="200" placeholder="Short description for Tools & Docs">
+      <div class="acts" style="margin-top:14px">
+        <button class="btn sm" id="ex_c_add_btn" type="button" onclick="extCreateCustom()">+ Save External API</button>
+        <button class="btn ghost sm" type="button" onclick="extResetCustom()">Clear</button>
+      </div>
+      <div id="ex_c_msg" class="km-msg hide"></div>
+    </div>
+
+    <div class="card pad" style="margin-top:14px">
+      <div class="khead">
+        <h3>Saved External APIs</h3>
+        <span class="badge" id="ex_c_cnt">0 saved</span>
+      </div>
+      <div id="ex_c_list" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card pad" style="margin-top:14px">
+      <h3>🔧 Built-in External Provider Keys</h3>
+      <p class="mu" style="font-size:13px;margin:4px 0 8px">Optional third-party provider keys for built-in tools (RemoveBG, Cobalt, Spotify, Tenor, Google Search, GIStalk). Saved persistently in <code>DATA_DIR</code>.</p>
+      <div class="two">
+        <div><label for="ex_p_REMOVEBG_API_KEY">REMOVEBG_API_KEY</label><input id="ex_p_REMOVEBG_API_KEY" type="password" autocomplete="off" placeholder="remove.bg key"></div>
+        <div><label for="ex_p_TENOR_API_KEY">TENOR_API_KEY (EmojiMix)</label><input id="ex_p_TENOR_API_KEY" type="password" autocomplete="off" placeholder="Google Tenor key"></div>
+        <div><label for="ex_p_COBALT_API_URL">COBALT_API_URL</label><input id="ex_p_COBALT_API_URL" autocomplete="off" placeholder="https://your-cobalt.example.com"></div>
+        <div><label for="ex_p_COBALT_API_KEY">COBALT_API_KEY</label><input id="ex_p_COBALT_API_KEY" type="password" autocomplete="off" placeholder="Optional Cobalt key"></div>
+        <div><label for="ex_p_SPOTIFY_CLIENT_ID">SPOTIFY_CLIENT_ID</label><input id="ex_p_SPOTIFY_CLIENT_ID" autocomplete="off" placeholder="Spotify client ID"></div>
+        <div><label for="ex_p_SPOTIFY_CLIENT_SECRET">SPOTIFY_CLIENT_SECRET</label><input id="ex_p_SPOTIFY_CLIENT_SECRET" type="password" autocomplete="off" placeholder="Spotify client secret"></div>
+        <div><label for="ex_p_GOOGLE_API_KEY">GOOGLE_API_KEY</label><input id="ex_p_GOOGLE_API_KEY" type="password" autocomplete="off" placeholder="Google Custom Search key"></div>
+        <div><label for="ex_p_GOOGLE_CX">GOOGLE_CX</label><input id="ex_p_GOOGLE_CX" autocomplete="off" placeholder="Google Search Engine ID"></div>
+      </div>
+      <label for="ex_p_GISTALK_API">GISTALK_API (URL template with {username})</label>
+      <input id="ex_p_GISTALK_API" autocomplete="off" placeholder="https://provider.example.com/ig?user={username}">
+      <div class="acts" style="margin-top:14px">
+        <button class="btn sm" id="ex_save_prov_btn" type="button" onclick="extSaveProviders()">💾 Save Provider Keys</button>
+        <button class="btn ghost sm" type="button" onclick="extToggleAllProvEyes(this)">👁️ See Keys</button>
+      </div>
+      <div id="ex_p_msg" class="km-msg hide"></div>
+    </div>
+  </div>
+
+  <!-- SUB-TAB 3: MERGED YOUTUBE COOKIES MANAGER -->
+  <div id="ex_sec_cookies" class="hide">
+    <div class="card pad" style="margin-top:14px">
+      <div class="khead">
+        <div class="khead-l">
+          <span id="yt_dot" class="yt-dot"></span>
+          <b id="yt_status_txt">Checking cookies...</b>
+        </div>
+        <div class="acts" style="margin-top:0">
+          <button class="btn ghost sm" type="button" onclick="ytRefresh()">↻ Refresh</button>
+          <button class="btn danger sm" id="yt_del_btn" type="button" onclick="ytDelete()">🗑️ Delete Cookies</button>
+        </div>
+      </div>
+      <div id="yt_expiry" class="note">Expiry: --</div>
+      <p class="mu" style="font-size:12.5px;margin-top:6px">Cookies <code>DATA_DIR</code> volume par encrypted permissions (<code>0600</code>) ke sath save hoti hain aur kabhi wapas show ya log nahi hotin.</p>
+    </div>
+
+    <div class="card pad" style="margin-top:14px">
+      <h3>🍪 Upload / Update YouTube Cookies</h3>
+      <div class="tabs" id="yt_tabs">
+        <span class="a" data-ym="file" onclick="ytSetMode('file')">File Upload (.txt)</span>
+        <span data-ym="text" onclick="ytSetMode('text')">Paste Text</span>
+        <span data-ym="base64" onclick="ytSetMode('base64')">Base64</span>
+      </div>
+
+      <div id="yt_mode_file">
+        <label for="yt_file">NETSCAPE COOKIES.TXT FILE (MAX 512 KB)</label>
+        <input id="yt_file" type="file" accept=".txt,text/plain">
+      </div>
+      <div id="yt_mode_text" class="hide">
+        <label for="yt_text">PASTE NETSCAPE COOKIES.TXT TEXT</label>
+        <textarea id="yt_text" spellcheck="false" style="min-height:130px;font-family:ui-monospace,Menlo,monospace;font-size:12px" placeholder="# Netscape HTTP Cookie File&#10;.youtube.com&#9;TRUE&#9;/&#9;TRUE&#9;1799999999&#9;..."></textarea>
+      </div>
+      <div id="yt_mode_base64" class="hide">
+        <label for="yt_b64">PASTE BASE64-ENCODED COOKIES.TXT</label>
+        <textarea id="yt_b64" spellcheck="false" style="min-height:130px;font-family:ui-monospace,Menlo,monospace;font-size:12px" placeholder="IyBOZXRzY2FwZSBIVFRQIENvb2tpZSBGaWxl..."></textarea>
+      </div>
+
+      <div class="acts" style="margin-top:14px">
+        <button class="btn full" id="yt_save_btn" type="button" onclick="ytUpload()">💾 Save &amp; Load YouTube Cookies</button>
+      </div>
+      <div id="yt_msg" class="km-msg hide"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view hide" id="v_owner">
+  <h2>Owner</h2>
+  <div class="card pad" style="margin-top:16px"><b class="grad" style="font-size:26px">ABDUL X TECH</b><p class="mu" style="margin-top:8px">Every JSON response carries <code>creator: "ABDUL X TECH"</code>. Logged in securely with <code>OWNER_MENU_PASSWORD</code> (HttpOnly session cookie + CSRF protection).</p><p class="mu" id="o_exp" style="font-size:13px;margin-top:8px"></p><div class="acts"><button class="btn sm" onclick="nav('external')">🌐 External APIs &amp; Cookies</button><button class="btn ghost sm" onclick="nav('keys')">🔑 API Keys Manager</button><button class="btn danger sm" onclick="logoutOwner()">🚪 Logout</button></div></div>
+  <div class="card pad" style="margin-top:14px"><h3>Optional: Test with Specific API Key</h3><p class="mu" style="margin:6px 0 4px;font-size:14px">Leave blank to use your Owner Session automatically in Tool Tester. Paste a client key here only if you want to fill Connect snippets or test a specific key's rate limit.</p><input id="key" type="password" placeholder="Optional API key (leave empty for Owner Session)" oninput="ls.set('axt_key',this.value.trim())"><div class="acts"><button class="btn ghost sm" onclick="$('key').value='';ls.set('axt_key','');toast('Cleared override — using Owner Session')">Use Owner Session</button></div></div>
+</section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <a data-v="home" onclick="nav('home')"><i>⌂</i>Home</a>
+  <a data-v="tools" onclick="nav('tools')"><i>⚒</i>Tools</a>
+  <a data-v="docs" onclick="nav('docs')"><i>▤</i>Docs</a>
+  <a data-v="connect" onclick="nav('connect')"><i>⛓</i>Connect</a>
+  <a data-v="dash" onclick="nav('dash')"><i>✺</i>Dash</a>
+  <a data-v="external" onclick="nav('external')"><i>🌐</i>Ext</a>
+  <a data-v="keys" onclick="nav('keys')"><i>🔑</i>Keys</a>
+  <a data-v="owner" onclick="nav('owner')"><i>☺</i>Owner</a>
+</nav>
+<div id="toast"></div>
+
+<script>
+let tools = [], tcat = 'all', favs, view = 'home', dashTimer, appUnlocked = false, ownerCsrf = '', ownerExpiresAt = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+favs = ls.get('axt_fav', []);
+const YT = { ytdl: 1, ytmp3: 1, ytmp4: 1 };
+const ICON = { downloader: '⬇️', searching: '🔎', ai: '✨', image: '🖼️', islamic: '🕌', news: '📰', fun: '🎉', tools: '🧰', external: '🌐' };
+const ico = c => ICON[c] || '⚡';
+const toast = m => { const e = $('toast'); e.textContent = m; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('show'), 1500); };
+const cp = t => { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied'), () => toast('Copy not supported')); };
+const hl = t => t.replace(/("(\\u[\da-fA-F]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(\.\d+)?([eE][+-]?\d+)?)/g, m => {
+  let c = 'n'; if (m[0] === '"') c = /:$/.test(m) ? 'k' : 's'; else if (/^(true|false|null)$/.test(m)) c = 'b';
+  return `<span class="${c}">${esc(m)}</span>`; });
+const key = () => ls.get('axt_key', '');
+const apiHeaders = (extra = {}) => { const h = { ...extra }; const k = key(); if (k) h['x-api-key'] = k; return h; };
+const apiFetch = (url, opts = {}) => fetch(url, { ...opts, credentials: 'same-origin', headers: apiHeaders(opts.headers || {}), cache: 'no-store' });
+
+/* ---------- theme ---------- */
+function setTheme(t) { document.documentElement.dataset.theme = t; $('themeBtn').textContent = t === 'dark' ? '☾' : '☀'; ls.set('axt_theme', t); }
+function toggleTheme() { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); }
+setTheme(ls.get('axt_theme', matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'tools', 'docs', 'connect', 'dash', 'external', 'keys', 'owner'];
+const _e = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function dashExtra() {
+  try {
+    const res = await apiFetch('/api/status-detail'), d = await res.json();
+    if (!res.ok || d.status === false || !Array.isArray(d.tools)) throw new Error(d.error || ('HTTP ' + res.status));
+    const bad = d.tools.filter(t => !t.ready), fr = d.tools.filter(t => t.fragile), miss = Array.isArray(d.missing) ? d.missing : [];
+    $('d_ready').innerHTML = `<b>${d.ready}</b> of ${d.total} tools ready. <b>${d.needKey}</b> need a key or provider.` +
+      (miss.length ? '<div style="margin-top:8px">Missing on Railway: ' + miss.map(m => `<code>${_e(m)}</code>`).join(' ') + '</div>' : '') +
+      (bad.length ? '<div style="margin-top:8px">Not ready: ' + bad.map(t => _e(t.name)).join(', ') + '</div>' : '') +
+      (fr.length ? '<div style="margin-top:8px">Fragile (YouTube changes often): ' + fr.map(t => _e(t.name)).join(', ') + '</div>' : '');
+  } catch (e) { $('d_ready').textContent = 'Could not load: ' + (e.message || 'error'); }
+  dashReq();
+}
+async function dashReq() {
+  try {
+    const res = await apiFetch('/api/requests'), d = await res.json();
+    if (!res.ok || d.status === false) return;
+    const r = Array.isArray(d.requests) ? d.requests : [];
+    $('d_req').innerHTML = r.length ? r.slice(0, 20).map(x => `<div>${x.status < 400 ? '🟢' : '🔴'} ${_e(x.tool)} · ${x.status} · ${x.ms} ms · ${new Date(x.t).toLocaleTimeString()}</div>`).join('') : 'No requests yet.';
+  } catch {}
+}
+async function dashHealth(force) {
+  $('d_health').textContent = 'Checking…';
+  try {
+    const res = await apiFetch('/api/health-check' + (force ? '?force=1' : '')), h = await res.json();
+    if (!res.ok || h.status === false || !Array.isArray(h.hosts)) throw new Error(h.error || ('HTTP ' + res.status));
+    $('d_health').innerHTML = `<b>${h.up}/${h.total}</b> reachable · ${new Date(h.checkedAt).toLocaleTimeString()}<div style="margin-top:6px">` + h.hosts.map(x => `<div>${x.ok ? '🟢' : '🔴'} ${_e(x.name)} · ${x.ok ? x.ms + ' ms' : _e(x.error || 'HTTP ' + x.code)}</div>`).join('') + '</div>';
+  } catch (e) { $('d_health').textContent = 'Check failed: ' + (e.message || 'error'); }
+}
+function nav(v, sub) { location.hash = '#/' + v + (sub ? '/' + sub : ''); }
+function route() {
+  const h = location.hash.replace(/^#\/?/, '').split('/'), v = VIEWS.includes(h[0]) ? h[0] : 'home';
+  clearInterval(dashTimer);
+  if (!appUnlocked) return showLocked('');
+  view = v;
+  VIEWS.forEach(x => $('v_' + x).classList.toggle('hide', x !== v));
+  document.querySelectorAll('[data-v]').forEach(a => a.classList.toggle('a', a.dataset.v === v));
+  if (v === 'dash') { dash(); dashExtra(); dashTimer = setInterval(() => { dash(); dashReq(); }, 8000); }
+  if (v === 'keys') kmRefresh(true);
+  if (v === 'external') { extSub(h[1] || extSubTab); extRefresh(true); }
+  if (v === 'owner') { $('key').value = key(); $('o_exp').textContent = ownerExpiresAt ? ('Session expires: ' + kmFmtDate(ownerExpiresAt)) : ''; }
+  if (v === 'connect') connectDraw();
+  if (v === 'docs') { h[1] && tools.length ? docOne(h[1]) : docsBack(); }
+  if (v === 'tools' && h[1] && tools.length) openTool(h[1], true);
+  if (!(v === 'tools' && h[1])) scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+addEventListener('keydown', e => { if (e.key === '/' && appUnlocked && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); if (view !== 'tools') nav('tools'); setTimeout(() => $('tq').focus(), 50); } });
+
+/* ---------- home ---------- */
+function homeDraw() {
+  const by = {}; tools.forEach(t => by[t.cat] = (by[t.cat] || 0) + 1);
+  $('tot').textContent = tools.length; $('h_n').textContent = tools.length; $('h_c').textContent = Object.keys(by).length;
+  $('h_cats').innerHTML = Object.entries(by).map(([c, n]) => `<div class="card cat" onclick="tcat='${c}';tchips();tfilter();nav('tools')"><span class="ic">${ico(c)}</span><b>${esc(c)}</b><small>${n} endpoint${n > 1 ? 's' : ''}</small></div>`).join('');
+}
+async function health() {
+  const t0 = performance.now();
+  try { const r = await apiFetch('/api/stats'); const s = await r.json();
+    if (!r.ok || s.status === false) throw new Error(s.error || ('HTTP ' + r.status));
+    $('sdot').classList.remove('off'); $('stxt').textContent = 'All systems operational';
+    $('h_p').textContent = Math.round(performance.now() - t0) + ' ms'; $('h_r').textContent = s.total_requests ?? 0;
+  } catch { $('sdot').classList.add('off'); $('stxt').textContent = 'API unreachable'; }
+}
+
+/* ---------- tools tab ---------- */
+function tchips() {
+  const cats = ['all', 'fav', ...new Set(tools.map(t => t.cat))];
+  $('tchips').innerHTML = cats.map(c => `<div class="chip ${c === tcat ? 'a' : ''}" onclick="tcat='${c}';tchips();tfilter()">${c === 'fav' ? '★ Favorites' : esc(c)}</div>`).join('');
+}
+function tbuild() {
+  $('tlist').innerHTML = tools.map(t => `<div class="card tool" id="tc_${t.name}" data-cat="${esc(t.cat)}" data-s="${esc((t.title + ' ' + t.name + ' ' + t.cat).toLowerCase())}">
+    <div class="th" onclick="ttoggle('${t.name}')"><div class="ti">${ico(t.cat)}</div><div class="tt"><b>${esc(t.title)}</b><small>${t.path}</small></div><span class="badge hm">${esc(t.cat)}</span><button class="star ${favs.includes(t.name) ? 'on' : ''}" id="fv_${t.name}" onclick="event.stopPropagation();fav('${t.name}')">${favs.includes(t.name) ? '★' : '☆'}</button><span class="caret">›</span></div>
+    <div class="tp hide" id="tp_${t.name}"></div></div>`).join('');
+  tfilter();
+}
+function fav(n) { favs = favs.includes(n) ? favs.filter(x => x !== n) : [...favs, n]; ls.set('axt_fav', favs);
+  const b = $('fv_' + n); b.classList.toggle('on', favs.includes(n)); b.textContent = favs.includes(n) ? '★' : '☆'; if (tcat === 'fav') tfilter(); }
+function tfilter() {
+  const s = $('tq').value.toLowerCase().trim(); let n = 0;
+  document.querySelectorAll('.tool').forEach(c => {
+    const nm = c.id.slice(3), show = (tcat === 'all' || (tcat === 'fav' ? favs.includes(nm) : c.dataset.cat === tcat)) && c.dataset.s.includes(s);
+    c.classList.toggle('hide', !show); if (show) n++; });
+  $('tcnt').textContent = n;
+}
+function label(n) { return n === 'ytmp3' ? 'Get Audio' : n === 'ytmp4' ? 'Get Video' : n === 'ytdl' ? 'Get Media' : 'Send request'; }
+function fields(t) {
+  return t.params.filter(p => !(YT[t.name] && p === 'stream')).map(p => {
+    const id = `t_${t.name}_${p}`;
+    if (t.name === 'ytdl' && p === 'type') return `<label>TYPE</label><select id="${id}" onchange="tline('${t.name}')"><option value="">all (video + audio)</option><option value="mp3">mp3 (audio only)</option><option value="mp4">mp4 (video only)</option></select>`;
+    if (p === 'url') return `<label>URL</label><div class="irow"><input id="${id}" type="url" inputmode="url" autocomplete="off" placeholder="${t.name.startsWith('yt') ? 'Paste YouTube link here' : 'Paste link here'}" oninput="tline('${t.name}')" onkeydown="if(event.key==='Enter')trun('${t.name}')"><button class="btn ghost sm" type="button" onclick="tpaste('${id}','${t.name}')">Paste</button></div>`;
+    return `<label>${esc(p.toUpperCase())}</label><input id="${id}" autocomplete="off" placeholder="${esc(p)}" oninput="tline('${t.name}')" onkeydown="if(event.key==='Enter')trun('${t.name}')">`;
+  }).join('') || '<p class="mu" style="margin:14px 0 4px;font-size:14px">No parameters needed.</p>';
+}
+async function tpaste(id, n) { try { $(id).value = (await navigator.clipboard.readText()).trim(); tline(n); } catch { toast('Paste not allowed, long-press to paste'); } }
+function ttoggle(n) {
+  const p = $('tp_' + n), card = $('tc_' + n), t = tools.find(x => x.name === n);
+  if (!p.innerHTML) {
+    p.innerHTML = `<p class="d">${esc(t.desc)}</p>${fields(t)}
+      <div class="reqline"><code id="rl_${n}"></code><button class="btn ghost sm" onclick="cp(location.origin+tmk('${n}',null,true))">Copy</button></div>
+      <button class="btn full" style="margin-top:14px" id="rb_${n}" onclick="trun('${n}')">${label(n)}</button>
+      <div class="out" id="to_${n}"><div class="ph">The response will appear here after you send the request.</div></div>`;
+    tline(n);
+  }
+  const open = p.classList.contains('hide');
+  p.classList.toggle('hide', !open); card.classList.toggle('open', open);
+  if (open) { const f = p.querySelector('input,select'); setTimeout(() => { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40); }
+}
+function openTool(n, fromRoute) {
+  if (!tools.find(x => x.name === n)) return;
+  tcat = 'all'; $('tq').value = ''; tchips(); tfilter();
+  const p = $('tp_' + n); if (!p || p.classList.contains('hide')) ttoggle(n);
+}
+function tmk(n, extra, mask, includeKey = false) {
+  const t = tools.find(x => x.name === n), qs = new URLSearchParams();
+  t.params.forEach(p => { if (YT[n] && p === 'stream') return; const el = $(`t_${n}_${p}`); const v = el ? el.value.trim() : ''; if (v) qs.set(p, v); });
+  Object.entries(extra || {}).forEach(([k, v]) => qs.set(k, v));
+  const k = key();
+  if (includeKey && k) qs.set('apikey', mask ? 'YOUR_API_KEY' : k);
+  return t.path + (qs.toString() ? '?' + qs : '');
+}
+function tline(n) { const e = $('rl_' + n); if (e) e.textContent = location.origin + tmk(n, null, true); }
+const fmtT = s => { s = +s; if (!s) return ''; const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); };
+
+function respBlock(n, r, ms, ct, txt, isJson, size) {
+  const ok = r.status >= 200 && r.status < 400;
+  return `<div class="rh"><h4>RESPONSE</h4><div class="rhead"><span class="st ${ok ? 'ok' : 'bad'}">${r.status || 'ERR'} ${esc(r.statusText || '')}</span><span class="m">${ms} ms</span>${ct ? `<span class="m">· ${esc(ct.split(';')[0])}</span>` : ''}${size ? `<span class="m">· ${size}</span>` : ''}<button class="btn ghost sm" onclick="cp(window._tlast['${n}']||'')">Copy</button></div>${isJson ? `<pre class="json">${hl(txt)}</pre>` : `<pre class="json">${esc(txt)}</pre>`}</div>`;
+}
+window._tlast = {};
+window._tblob = {};
+function setBlobUrl(n, blob) { if (window._tblob[n]) { try { URL.revokeObjectURL(window._tblob[n]); } catch {} } const u = URL.createObjectURL(blob); window._tblob[n] = u; return u; }
+
+async function trun(n) {
+  const t = tools.find(x => x.name === n), out = $('to_' + n), btn = $('rb_' + n), url = tmk(n);
+  if (t.params.includes('url')) { const el = $(`t_${n}_url`); if (el && !el.value.trim()) { toast('Enter a link first'); el.focus(); return; } }
+  btn.disabled = true; const bl = btn.textContent; btn.textContent = 'Working...';
+  out.innerHTML = '<div class="sk" style="width:60%"></div><div class="sk"></div><div class="sk" style="width:80%"></div>';
+  const t0 = performance.now(), took = () => Math.round(performance.now() - t0);
+  try {
+    const r = await apiFetch(url, { redirect: 'manual' }), ct = r.headers.get('content-type') || '';
+    if (r.type === 'opaqueredirect') {
+      const kurl = tmk(n, null, false, true);
+      window._tlast[n] = location.origin + tmk(n, null, true, true);
+      out.innerHTML = `<div class="media"><h4>PREVIEW</h4><img class="res" src="${esc(kurl)}" onerror="this.remove()"><div class="acts"><a class="btn ghost sm" href="${esc(kurl)}" target="_blank">Open result</a></div></div>` +
+        respBlock(n, { status: 302, statusText: 'Redirect' }, took(), '', 'This endpoint redirects to the result file. Preview shown above.', false);
+    } else if (ct.includes('json')) {
+      const j = await r.json(), txt = JSON.stringify(j, null, 2); window._tlast[n] = txt;
+      let media = '';
+      if (YT[n] && r.ok && j.status !== false) media = ytMedia(n, j);
+      else if (r.ok && j.status !== false) media = genericMedia(j.result);
+      out.innerHTML = media + respBlock(n, r, took(), ct, txt, true, (txt.length / 1024).toFixed(1) + ' KB');
+      if (YT[n] && r.ok && j.status !== false) wireStream(n);
+    } else if (ct.startsWith('text/plain')) {
+      const txt = await r.text(); window._tlast[n] = txt;
+      out.innerHTML = respBlock(n, r, took(), ct, txt, false, (txt.length / 1024).toFixed(1) + ' KB');
+    } else if (ct.startsWith('image/')) {
+      const b = setBlobUrl(n, await r.blob()); window._tlast[n] = location.origin + url;
+      out.innerHTML = `<div class="media"><h4>PREVIEW</h4><img class="res" src="${b}"><div class="acts"><a class="btn ghost sm" href="${b}" download="${n}.${(ct.split('/')[1] || 'png').split('+')[0]}">⬇ Download image</a></div></div>` +
+        respBlock(n, r, took(), ct, `Binary image (${ct}). Shown above.`, false);
+    } else {
+      const blob = await r.blob(), b = setBlobUrl(n, blob);
+      const fn = ((r.headers.get('content-disposition') || '').match(/filename="?([^";]+)/) || [])[1] || n;
+      window._tlast[n] = location.origin + url;
+      const pv = ct.startsWith('audio/') ? `<audio controls src="${b}"></audio>` : ct.startsWith('video/') ? `<video controls playsinline src="${b}"></video>` : '';
+      out.innerHTML = `<div class="media"><h4>FILE</h4>${pv}<div class="acts"><a class="btn ghost sm" href="${b}" download="${esc(fn)}">⬇ Download ${esc(fn)}</a></div></div>` +
+        respBlock(n, r, took(), ct, `Binary file: ${fn}\nType: ${ct || 'unknown'}\nSize: ${(blob.size / 1024).toFixed(1)} KB`, false);
+    }
+  } catch (e) {
+    window._tlast[n] = String(e.message || e);
+    out.innerHTML = respBlock(n, { status: 0, statusText: 'Request failed' }, took(), '', String(e.message || e), false);
+  }
+  btn.disabled = false; btn.textContent = bl;
+}
+function ytMedia(n, j) {
+  const d = j.result || {}, ty = (($('t_ytdl_type') || {}).value || '');
+  const audio = n === 'ytmp3' || (n === 'ytdl' && ty === 'mp3'), su = tmk(n, { stream: 1 }, false, true);
+  const info = d.title ? `<div class="info">${d.thumbnail ? `<img src="${esc(d.thumbnail)}" onerror="this.remove()">` : ''}<div><b>${esc(d.title)}</b><span>${esc(d.author || '')}${d.seconds ? ' · ' + fmtT(d.seconds) : ''}</span></div></div>` : '';
+  const player = audio ? `<audio id="mp_${n}" controls preload="auto" src="${esc(su)}"></audio>` : `<video id="mp_${n}" controls preload="auto" playsinline src="${esc(su)}"></video>`;
+  return `<div class="media">${info}<h4>${audio ? 'AUDIO' : 'VIDEO'}</h4>${player}<div class="note" id="mn_${n}">Loading ${audio ? 'audio' : 'video'} from the server...</div><div class="acts"><a class="btn sm" href="${esc(su)}" download>⬇ Download ${audio ? 'audio' : 'video'}</a></div></div>`;
+}
+function wireStream(n) {
+  const m = $('mp_' + n), note = $('mn_' + n); if (!m) return;
+  m.addEventListener('loadedmetadata', () => { note.textContent = 'Ready. Press play, or download with the button below.'; });
+  m.addEventListener('playing', () => { note.textContent = 'Playing...'; });
+  m.addEventListener('error', async () => {
+    note.textContent = 'The media could not be loaded.';
+    try { const c = new AbortController(), r = await apiFetch(m.getAttribute('src'), { signal: c.signal }); const ct = r.headers.get('content-type') || '';
+      if (ct.includes('json')) { const j = await r.json(), txt = JSON.stringify(j, null, 2); note.textContent = 'Server error: ' + (j.error || r.status);
+        $('to_' + n).insertAdjacentHTML('beforeend', `<div class="rh"><h4>STREAM RESPONSE</h4><div class="rhead"><span class="st bad">${r.status}</span></div><pre class="json">${hl(txt)}</pre></div>`); }
+      c.abort(); } catch {}
+  });
+  const p = m.play(); if (p && p.catch) p.catch(() => {});
+}
+function genericMedia(res) {
+  if (!res || typeof res !== 'object' || Array.isArray(res)) return '';
+  const isU = v => typeof v === 'string' && /^https?:\/\//.test(v), bits = [];
+  for (const [k, v] of Object.entries(res)) {
+    if (!isU(v)) continue;
+    if (/thumb|image|img|cover|photo|poster|avatar/i.test(k) || /\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(v)) bits.push(`<img class="res" src="${esc(v)}" onerror="this.remove()" style="margin-bottom:10px">`);
+    else if (/audio|mp3/i.test(k) || /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(v)) bits.push(`<audio controls preload="none" src="${esc(v)}"></audio><div class="acts"><a class="btn ghost sm" href="${esc(v)}" target="_blank" download>⬇ ${esc(k)}</a></div>`);
+    else if (/video|mp4/i.test(k) || /\.(mp4|webm|mov)(\?|$)/i.test(v)) bits.push(`<video controls preload="none" playsinline src="${esc(v)}"></video><div class="acts"><a class="btn ghost sm" href="${esc(v)}" target="_blank" download>⬇ ${esc(k)}</a></div>`);
+    else if (/url|link|download/i.test(k)) bits.push(`<div class="acts"><a class="btn ghost sm" href="${esc(v)}" target="_blank" rel="noopener">⬇ ${esc(k)}</a></div>`);
+  }
+  return bits.length ? `<div class="media"><h4>PREVIEW</h4>${bits.slice(0, 6).join('')}</div>` : '';
+}
+
+/* ---------- docs ---------- */
+function docsDraw() {
+  const s = $('dq').value.toLowerCase(), rows = tools.filter(t => (t.title + t.path + t.cat).toLowerCase().includes(s));
+  $('dcnt').textContent = rows.length;
+  $('dlist').innerHTML = rows.map(t => `<div class="drow" onclick="nav('docs','${t.name}')"><span class="meth">GET</span><div class="tt"><b>${esc(t.title)}</b><small>${t.path}</small></div><span class="badge hm">${esc(t.cat)}</span><span class="caret">›</span></div>`).join('') || '<p class="mu pad">No endpoints match.</p>';
+}
+function docsBack() { $('docs_one').classList.add('hide'); $('docs_list').classList.remove('hide'); }
+let codeTab = 'curl', docCur = null;
+function snippet(t, kind) {
+  const base = location.origin + t.path, ex = t.params.length ? '?' + t.params.map(p => `${p}=VALUE`).join('&') : '', u = base + ex;
+  if (kind === 'curl') return `curl -H "x-api-key: YOUR_API_KEY" "${u}"`;
+  if (kind === 'js') return `fetch("${u}", {\n  headers: { "x-api-key": "YOUR_API_KEY" }\n})\n  .then(r => r.json())\n  .then(console.log);`;
+  if (kind === 'node') return `const axios = require("axios");\n\nconst { data } = await axios.get("${base}", {\n  headers: { "x-api-key": "YOUR_API_KEY" },\n  params: { ${t.params.map(p => `${p}: "VALUE"`).join(', ')} }\n});\nconsole.log(data);`;
+  return `import requests\n\nr = requests.get("${base}", headers={"x-api-key": "YOUR_API_KEY"}, params={${t.params.map(p => `"${p}": "VALUE"`).join(', ')}})\nprint(r.json())`;
+}
+function docOne(n) {
+  const t = tools.find(x => x.name === n); if (!t) return docsBack(); docCur = t;
+  $('docs_list').classList.add('hide'); const o = $('docs_one'); o.classList.remove('hide');
+  o.innerHTML = `<span class="back" onclick="nav('docs')">‹ Back to docs</span><h2>${esc(t.title)}</h2><p class="sub">${esc(t.desc)}</p>
+    <div class="card pad" style="margin-top:16px"><div class="irow" style="align-items:center"><span class="meth">GET</span><code style="color:var(--ac2);font-family:ui-monospace,monospace;overflow-wrap:anywhere">${location.origin}${t.path}</code></div></div>
+    <div class="card" style="margin-top:14px;overflow:hidden">${t.params.length ? `<table><tr><th>PARAMETER</th><th>TYPE</th></tr>${t.params.map(p => `<tr><td><code>${esc(p)}</code></td><td class="mu">string</td></tr>`).join('')}</table>` : '<p class="mu pad">No parameters.</p>'}</div>
+    <div class="card pad" style="margin-top:14px"><h3>Code</h3><div class="tabs" id="ctabs">${[['curl', 'cURL'], ['js', 'JavaScript'], ['node', 'Node.js'], ['py', 'Python']].map(([k, l]) => `<span data-k="${k}" class="${k === codeTab ? 'a' : ''}" onclick="codeTab='${k}';docCode()">${l}</span>`).join('')}</div><pre class="json" id="code"></pre><div class="acts"><button class="btn ghost sm" onclick="cp($('code').textContent)">Copy code</button></div></div>
+    <button class="btn full" style="margin-top:16px" onclick="nav('tools','${t.name}')">Test this tool ›</button>`;
+  docCode(); scrollTo(0, 0);
+}
+function docCode() { document.querySelectorAll('#ctabs span').forEach(s => s.classList.toggle('a', s.dataset.k === codeTab)); $('code').textContent = snippet(docCur, codeTab); }
+
+/* ---------- connect ---------- */
+function connectDraw() {
+  const u = location.origin, k = key() || 'YOUR_API_KEY';
+  $('c_url').textContent = u; $('c_key').value = key();
+  $('c_env').textContent = `ABDUL_API_URL=${u}\nABDUL_API_KEY=${key() ? k : ''}`;
+  $('c_gen').textContent = `// base url\nconst API = "${u}";\n\n// any tool, any param name\nfetch(API + "/api/lyrics?q=blinding lights", { headers: { "x-api-key": "${k}" } }).then(r => r.json())\n\n// provider-style route\nfetch(API + "/faa/tohijab?url=IMAGE_URL", { headers: { "x-api-key": "${k}" } })  // returns an image\n\n// plain text answer (easy for bot replies)\nfetch(API + "/api/animeinfo?q=naruto&format=text", { headers: { "x-api-key": "${k}" } })`;
+  apiFetch('/api/compat').then(async r => ({ ok: r.ok, d: await r.json() })).then(({ ok, d }) => {
+    if (!ok || d.status === false || !d.aliases) return;
+    const allKeys = Object.keys(d.aliases);
+    const names = allKeys.filter(a => a !== d.aliases[a]).slice(0, 36);
+    $('c_alias').innerHTML = names.map(a => `<code>${esc(a)}</code>`).join(' · ') + ` <span class="mu">+ ${Math.max(0, allKeys.length - names.length)} more</span>`;
+  }).catch(() => {});
+}
+async function testConn() {
+  const o = $('c_res'); o.textContent = 'Testing...';
+  const t0 = performance.now();
+  try {
+    const res = await apiFetch('/api/compat'), d = await res.json();
+    if (!res.ok || d.status === false) throw new Error(d.error || ('HTTP ' + res.status));
+    const aliasCount = Object.keys(d.aliases || {}).length;
+    o.innerHTML = `<span class="st ok">Connected</span> ${d.total} tools · ${aliasCount} routes · ${Math.round(performance.now() - t0)} ms · ${d.key_required ? 'API key required' : 'no API key set (rate limited per IP)'}`;
+  } catch (e) { o.innerHTML = `<span class="st bad">Failed</span> ${esc(e.message)}`; }
+}
+
+/* ---------- dashboard ---------- */
+async function dash() {
+  let s = {}; try { s = await apiFetch('/api/stats').then(r => r.json()); } catch {}
+  const up = s.uptime_seconds || 0, top = Object.entries(s.per_tool || {}).sort((a, b) => b[1] - a[1]).slice(0, 8), max = top[0] ? top[0][1] : 1;
+  $('d_stats').innerHTML = `<div class="card stat"><b class="grad">${tools.length}</b><span>Endpoints</span></div><div class="card stat"><b>${s.total_requests ?? 0}</b><span>Requests</span></div><div class="card stat"><b>${up >= 3600 ? Math.floor(up / 3600) + 'h ' + Math.floor(up % 3600 / 60) + 'm' : Math.floor(up / 60) + 'm ' + (up % 60) + 's'}</b><span>Uptime</span></div>`;
+  $('d_top').innerHTML = top.length ? top.map(([k, v]) => `<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${esc(k)}</b><span class="mu">${v}</span></div><div class="bar"><i style="width:${Math.max(4, v / max * 100)}%"></i></div></div>`).join('') : 'No requests yet.';
+  const by = {}; tools.forEach(t => by[t.cat] = (by[t.cat] || 0) + 1);
+  const denom = tools.length || 1;
+  $('d_cat').innerHTML = Object.entries(by).map(([c, n]) => `<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><b style="text-transform:capitalize">${ico(c)} ${esc(c)}</b><span class="mu">${n}</span></div><div class="bar"><i style="width:${n / denom * 100}%"></i></div></div>`).join('');
+}
+
+/* ---------- API keys manager (Owner Session + CSRF protected) ---------- */
+let kmKeys = [], kmEnvKeys = [], kmDefaultRl = 60, kmFilter = 'all';
+let kmRevealed = new Set(), kmEditingId = null;
+
+function kmShowMsg(id, text, isErr) {
+  const el = $(id);
+  if (!el) return;
+  if (!text) { el.textContent = ''; el.className = 'km-msg hide'; return; }
+  el.textContent = text;
+  el.className = 'km-msg ' + (isErr ? 'err' : 'ok');
+}
+function kmRandomKey() {
+  const arr = new Uint8Array(16);
+  crypto.getRandomValues(arr);
+  return 'abdul_api_' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+}
+function kmGenInput(inputId) {
+  const el = $(inputId);
+  if (el) { el.value = kmRandomKey(); el.focus(); }
+}
+function kmToLocalInput(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function kmFromLocalInput(val) {
+  const v = String(val || '').trim();
+  if (!v) return null;
+  const d = new Date(v);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+function kmFmtDate(iso) {
+  if (!iso) return 'Never';
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleString();
+}
+async function kmPost(path, payload = {}) {
+  const r = await fetch(path, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'x-csrf-token': ownerCsrf, 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    cache: 'no-store'
+  });
+  const data = await r.json().catch(() => ({ status: false, error: 'Invalid server response' }));
+  return { ok: r.ok && data.status !== false, status: r.status, data };
+}
+function kmResetState() {
+  kmKeys = [];
+  kmEnvKeys = [];
+  kmRevealed.clear();
+  kmEditingId = null;
+  extCustomList = [];
+  extEditCustomId = null;
+  extRevealedCustom.clear();
+  kmShowMsg('km_action_msg', '');
+}
+function kmSessionExpired() {
+  ownerCsrf = '';
+  ownerExpiresAt = null;
+  kmResetState();
+  showLocked('Session expire ho gaya. Dobara OWNER_MENU_PASSWORD se login karein.');
+}
+async function kmRefresh(silent = false) {
+  if (!appUnlocked) return;
+  try {
+    const r = await kmPost('/admin/api/keys/list');
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('km_action_msg', r.data.error || 'Refresh failed', true);
+    }
+    kmApplyListData(r.data);
+    if (!silent) toast('Keys refreshed');
+  } catch (e) {
+    kmShowMsg('km_action_msg', 'Refresh failed: ' + (e.message || e), true);
+  }
+}
+function kmApplyListData(d) {
+  kmKeys = Array.isArray(d.keys) ? d.keys : [];
+  kmEnvKeys = Array.isArray(d.env_keys) ? d.env_keys : [];
+  kmDefaultRl = d.default_rate_limit || 60;
+  if ($('km_new_rl') && !$('km_new_rl').value) $('km_new_rl').value = kmDefaultRl;
+  const st = d.stats || {
+    total: kmKeys.length,
+    active: kmKeys.filter(k => k.enabled && !k.expired).length,
+    disabled: kmKeys.filter(k => !k.enabled).length,
+    expired: kmKeys.filter(k => k.enabled && k.expired).length,
+    env: kmEnvKeys.length
+  };
+  $('km_stats').innerHTML =
+    `<div class="card stat"><b class="grad">${st.total}</b><span>Saved Keys</span></div>` +
+    `<div class="card stat"><b style="color:var(--ok)">${st.active}</b><span>Active</span></div>` +
+    `<div class="card stat"><b style="color:var(--warn)">${st.disabled + st.expired}</b><span>Disabled / Expired</span></div>` +
+    `<div class="card stat"><b>${st.env}</b><span>Env Keys</span></div>`;
+  kmRenderChips();
+  kmRenderList();
+  kmRenderEnv();
+}
+function kmRenderChips() {
+  const opts = [['all', 'All'], ['active', 'Active'], ['disabled', 'Disabled'], ['expired', 'Expired']];
+  $('km_chips').innerHTML = opts.map(([c, lbl]) =>
+    `<div class="chip ${kmFilter === c ? 'a' : ''}" onclick="kmFilter='${c}';kmRenderChips();kmRenderList()">${lbl}</div>`
+  ).join('');
+}
+function kmRenderEnv() {
+  if (!kmEnvKeys.length) {
+    $('km_env_list').innerHTML = 'No <code>API_KEYS</code> environment variables configured.';
+    return;
+  }
+  $('km_env_list').innerHTML = kmEnvKeys.map(e =>
+    `<div class="kcode" style="margin-top:8px"><code>${esc(e.masked)}</code><span class="badge">ENV #${e.index} · ${e.rateLimit}/min</span></div>`
+  ).join('');
+}
+function kmRenderList() {
+  const q = ($('km_q')?.value || '').trim().toLowerCase();
+  const rows = kmKeys.filter(k => {
+    if (kmFilter === 'active' && (!k.enabled || k.expired)) return false;
+    if (kmFilter === 'disabled' && k.enabled) return false;
+    if (kmFilter === 'expired' && !k.expired) return false;
+    if (!q) return true;
+    return (k.name + ' ' + (k.notes || '') + ' ' + k.key + ' ' + k.id).toLowerCase().includes(q);
+  });
+  $('km_cnt').textContent = rows.length;
+  const revAllBtn = $('km_reveal_all_btn');
+  if (revAllBtn) {
+    const allShown = kmKeys.length > 0 && kmKeys.every(k => kmRevealed.has(k.id));
+    revAllBtn.textContent = allShown ? '🙈 Hide All' : '👁️ See All';
+  }
+  if (!rows.length) {
+    $('km_list').innerHTML = `<p class="mu" style="padding:14px 4px;font-size:14px">${kmKeys.length ? 'No saved keys match your search/filter.' : 'No saved API keys yet. Create your first key above.'}</p>`;
+    return;
+  }
+  $('km_list').innerHTML = rows.map(k => {
+    const shown = kmRevealed.has(k.id);
+    const editing = kmEditingId === k.id;
+    const statusCls = !k.enabled ? 'bad' : k.expired ? 'warn' : 'ok';
+    const statusTxt = !k.enabled ? 'DISABLED' : k.expired ? 'EXPIRED' : 'ACTIVE';
+    const editForm = editing ? `
+      <div class="kedit">
+        <div class="two">
+          <div>
+            <label>NAME *</label>
+            <input id="ke_name_${k.id}" maxlength="64" value="${esc(k.name)}">
+          </div>
+          <div>
+            <label>RATE LIMIT (REQ / MIN)</label>
+            <input id="ke_rl_${k.id}" type="number" min="1" max="10000" value="${k.rateLimit}">
+          </div>
+        </div>
+        <label>API KEY VALUE</label>
+        <div class="irow">
+          <input id="ke_key_${k.id}" autocomplete="off" maxlength="128" value="${esc(k.key)}">
+          <button class="btn ghost sm" type="button" onclick="kmGenInput('ke_key_${k.id}')">🔄 Rotate</button>
+        </div>
+        <div class="two">
+          <div>
+            <label>EXPIRES AT (empty = never)</label>
+            <div class="irow">
+              <input id="ke_exp_${k.id}" type="datetime-local" value="${esc(kmToLocalInput(k.expiresAt))}">
+              <button class="btn ghost sm" type="button" onclick="$('ke_exp_${k.id}').value=''">Clear</button>
+            </div>
+          </div>
+          <div>
+            <label>NOTES</label>
+            <input id="ke_notes_${k.id}" maxlength="300" value="${esc(k.notes || '')}">
+          </div>
+        </div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <label class="chkrow"><input type="checkbox" id="ke_en_${k.id}" ${k.enabled ? 'checked' : ''}> Active / Enabled</label>
+          <label class="chkrow"><input type="checkbox" id="ke_rst_${k.id}"> Reset usage count</label>
+        </div>
+        <div class="acts" style="margin-top:14px">
+          <button class="btn sm" id="ke_save_${k.id}" type="button" onclick="kmSaveEdit('${k.id}')">💾 Save Changes</button>
+          <button class="btn ghost sm" type="button" onclick="kmCancelEdit()">Cancel</button>
+        </div>
+      </div>` : '';
+
+    return `<div class="card kcard ${editing ? 'editing' : ''}">
+      <div class="khead">
+        <div class="khead-l">
+          <b>${esc(k.name)}</b>
+          <span class="st ${statusCls}">${statusTxt}</span>
+          <span class="badge">${k.rateLimit}/min</span>
+          <span class="badge">${k.usageCount || 0} hits</span>
+        </div>
+      </div>
+      <div class="kcode">
+        <code>${esc(shown ? k.key : k.masked)}</code>
+        <button class="btn ghost sm" type="button" onclick="kmToggleReveal('${k.id}')">${shown ? '🙈 Hide' : '👁️ See'}</button>
+        <button class="btn ghost sm" type="button" onclick="kmCopy('${k.id}')">📋 Copy</button>
+      </div>
+      ${k.notes ? `<div class="knotes">${esc(k.notes)}</div>` : ''}
+      <div class="kmeta">
+        <span>Created: ${esc(kmFmtDate(k.createdAt))}</span>
+        <span>Last used: ${esc(kmFmtDate(k.lastUsedAt))}</span>
+        <span>Expires: ${esc(k.expiresAt ? kmFmtDate(k.expiresAt) : 'Never')}</span>
+      </div>
+      <div class="acts">
+        <button class="btn ghost sm" type="button" onclick="kmUse('${k.id}')">⚡ Use Here</button>
+        <button class="btn ghost sm" type="button" onclick="kmStartEdit('${k.id}')">${editing ? 'Close Edit' : '✏️ Edit'}</button>
+        <button class="btn ghost sm" type="button" onclick="kmToggleEnable('${k.id}')">${k.enabled ? '⏸️ Disable' : '▶️ Enable'}</button>
+        <button class="btn danger sm" type="button" onclick="kmDelete('${k.id}')">🗑️ Delete</button>
+      </div>
+      ${editForm}
+    </div>`;
+  }).join('');
+}
+function kmToggleReveal(id) {
+  if (kmRevealed.has(id)) kmRevealed.delete(id); else kmRevealed.add(id);
+  kmRenderList();
+}
+function kmToggleRevealAll() {
+  const allShown = kmKeys.length > 0 && kmKeys.every(k => kmRevealed.has(k.id));
+  if (allShown) kmRevealed.clear();
+  else kmKeys.forEach(k => kmRevealed.add(k.id));
+  kmRenderList();
+}
+function kmCopy(id) {
+  const k = kmKeys.find(x => x.id === id);
+  if (k) cp(k.key);
+}
+function kmUse(id) {
+  const k = kmKeys.find(x => x.id === id);
+  if (!k) return;
+  if (!k.enabled || k.expired) return toast('Cannot use a disabled or expired key');
+  ls.set('axt_key', k.key);
+  toast('Selected key for Connect & Tool Tester');
+}
+function kmResetCreate() {
+  $('km_new_name').value = '';
+  $('km_new_key').value = '';
+  $('km_new_rl').value = kmDefaultRl;
+  $('km_new_exp').value = '';
+  $('km_new_notes').value = '';
+}
+async function kmCreate() {
+  kmShowMsg('km_action_msg', '');
+  const name = ($('km_new_name').value || '').trim();
+  if (!name) return kmShowMsg('km_action_msg', 'Key Name is required.', true);
+  const payload = {
+    name,
+    key: ($('km_new_key').value || '').trim() || undefined,
+    rateLimit: $('km_new_rl').value ? Number($('km_new_rl').value) : kmDefaultRl,
+    expiresAt: kmFromLocalInput($('km_new_exp').value),
+    notes: ($('km_new_notes').value || '').trim()
+  };
+  $('km_create_btn').disabled = true;
+  try {
+    const r = await kmPost('/admin/api/keys/create', payload);
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('km_action_msg', r.data.error || 'Failed to create API key.', true);
+    }
+    if (r.data.item?.id) kmRevealed.add(r.data.item.id);
+    kmResetCreate();
+    await kmRefresh(true);
+    kmShowMsg('km_action_msg', `Saved key "${r.data.item.name}". You can see, copy, edit, or use it below.`, false);
+    toast('API key created & saved');
+  } catch (e) {
+    kmShowMsg('km_action_msg', 'Request failed: ' + (e.message || e), true);
+  } finally {
+    $('km_create_btn').disabled = false;
+  }
+}
+function kmStartEdit(id) {
+  kmEditingId = (kmEditingId === id) ? null : id;
+  kmRenderList();
+}
+function kmCancelEdit() {
+  kmEditingId = null;
+  kmRenderList();
+}
+async function kmSaveEdit(id) {
+  kmShowMsg('km_action_msg', '');
+  const payload = {
+    id,
+    name: ($('ke_name_' + id).value || '').trim(),
+    key: ($('ke_key_' + id).value || '').trim(),
+    rateLimit: Number($('ke_rl_' + id).value || kmDefaultRl),
+    expiresAt: kmFromLocalInput($('ke_exp_' + id).value),
+    notes: ($('ke_notes_' + id).value || '').trim(),
+    enabled: !!$('ke_en_' + id).checked,
+    resetUsage: !!$('ke_rst_' + id).checked
+  };
+  const btn = $('ke_save_' + id);
+  if (btn) btn.disabled = true;
+  try {
+    const r = await kmPost('/admin/api/keys/update', payload);
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('km_action_msg', r.data.error || 'Failed to update API key.', true);
+    }
+    kmEditingId = null;
+    await kmRefresh(true);
+    kmShowMsg('km_action_msg', `Saved changes for "${r.data.item.name}".`, false);
+    toast('Changes saved');
+  } catch (e) {
+    kmShowMsg('km_action_msg', 'Update failed: ' + (e.message || e), true);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+async function kmToggleEnable(id) {
+  const k = kmKeys.find(x => x.id === id);
+  if (!k) return;
+  kmShowMsg('km_action_msg', '');
+  try {
+    const r = await kmPost('/admin/api/keys/update', { id, enabled: !k.enabled });
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('km_action_msg', r.data.error || 'Failed to toggle key.', true);
+    }
+    await kmRefresh(true);
+    toast(r.data.item.enabled ? 'Key enabled' : 'Key disabled');
+  } catch (e) {
+    kmShowMsg('km_action_msg', 'Toggle failed: ' + (e.message || e), true);
+  }
+}
+async function kmDelete(id) {
+  const k = kmKeys.find(x => x.id === id);
+  if (!k) return;
+  if (!confirm(`Delete API key "${k.name}" permanently? Any bot using this key will stop working.`)) return;
+  kmShowMsg('km_action_msg', '');
+  try {
+    const r = await kmPost('/admin/api/keys/delete', { id });
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('km_action_msg', r.data.error || 'Failed to delete key.', true);
+    }
+    kmRevealed.delete(id);
+    if (kmEditingId === id) kmEditingId = null;
+    await kmRefresh(true);
+    kmShowMsg('km_action_msg', `Deleted key "${k.name}".`, false);
+    toast('API key deleted');
+  } catch (e) {
+    kmShowMsg('km_action_msg', 'Delete failed: ' + (e.message || e), true);
+  }
+}
+function kmExportJson() {
+  if (!kmKeys.length) return toast('No saved keys to export');
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), keys: kmKeys }, null, 2)], { type: 'application/json' });
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = u;
+  a.download = 'abdul-api-keys-backup.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 2000);
+  toast('Backup downloaded');
+}
+function kmCopyEnv() {
+  const activeKeys = kmKeys.filter(k => k.enabled && !k.expired).map(k => k.key);
+  if (!activeKeys.length) return toast('No active saved keys to copy');
+  cp('API_KEYS=' + activeKeys.join(','));
+}
+
+/* ---------- External APIs, AI Fallback & Merged YouTube Cookies ---------- */
+let extSubTab = 'ai', extAiOrder = ['gemini', 'groq', 'openrouter'], extCustomList = [], extEditCustomId = null;
+let extRevealedCustom = new Set(), ytMode = 'file';
+const EXT_PROV_KEYS = ['REMOVEBG_API_KEY', 'TENOR_API_KEY', 'COBALT_API_URL', 'COBALT_API_KEY', 'SPOTIFY_CLIENT_ID', 'SPOTIFY_CLIENT_SECRET', 'GOOGLE_API_KEY', 'GOOGLE_CX', 'GISTALK_API'];
+const EXT_AI_LABELS = { gemini: 'Google Gemini', groq: 'Groq', openrouter: 'OpenRouter' };
+
+function extSub(tab) {
+  extSubTab = ['ai', 'custom', 'cookies'].includes(tab) ? tab : 'ai';
+  document.querySelectorAll('#ex_subtabs [data-es]').forEach(b => b.classList.toggle('a', b.dataset.es === extSubTab));
+  ['ai', 'custom', 'cookies'].forEach(t => $('ex_sec_' + t).classList.toggle('hide', t !== extSubTab));
+  if (extSubTab === 'cookies') ytRefresh(true);
+}
+function extToggleEye(inputId, btn) {
+  const el = $(inputId);
+  if (!el) return;
+  const show = el.type === 'password';
+  el.type = show ? 'text' : 'password';
+  if (btn) btn.textContent = show ? '🙈 Hide' : '👁️ See';
+}
+function extToggleAllProvEyes(btn) {
+  const ids = ['ex_p_REMOVEBG_API_KEY', 'ex_p_TENOR_API_KEY', 'ex_p_COBALT_API_KEY', 'ex_p_SPOTIFY_CLIENT_SECRET', 'ex_p_GOOGLE_API_KEY'];
+  const show = $(ids[0])?.type === 'password';
+  ids.forEach(id => { if ($(id)) $(id).type = show ? 'text' : 'password'; });
+  if (btn) btn.textContent = show ? '🙈 Hide Keys' : '👁️ See Keys';
+}
+function extRenderOrder() {
+  $('ex_order_bar').innerHTML = extAiOrder.map((p, idx) => {
+    const step = `<div class="ex-step"><span class="ord">${idx + 1}</span><span>${esc(EXT_AI_LABELS[p] || p)}</span>` +
+      `<button type="button" title="Move earlier" ${idx === 0 ? 'disabled' : ''} onclick="extMoveOrder(${idx},-1)">◀</button>` +
+      `<button type="button" title="Move later" ${idx === extAiOrder.length - 1 ? 'disabled' : ''} onclick="extMoveOrder(${idx},1)">▶</button></div>`;
+    return idx < extAiOrder.length - 1 ? step + '<span class="ex-arrow">→</span>' : step;
+  }).join('');
+}
+function extMoveOrder(idx, dir) {
+  const j = idx + dir;
+  if (j < 0 || j >= extAiOrder.length) return;
+  const copy = [...extAiOrder];
+  [copy[idx], copy[j]] = [copy[j], copy[idx]];
+  extAiOrder = copy;
+  extRenderOrder();
+}
+function extApplySnapshot(d) {
+  extAiOrder = Array.isArray(d.aiOrder) && d.aiOrder.length ? d.aiOrder : ['gemini', 'groq', 'openrouter'];
+  extRenderOrder();
+  const ai = d.ai || {};
+  for (const p of ['gemini', 'groq', 'openrouter']) {
+    const info = ai[p] || {};
+    $('ex_en_' + p).checked = info.enabled !== false;
+    $('ex_key_' + p).value = info.apiKey || '';
+    $('ex_mod_' + p).value = info.model || '';
+    if (p === 'gemini') $('ex_img_gemini').value = info.imageModel || '';
+    if (p === 'groq') $('ex_llama_groq').value = info.llamaModel || '';
+    if (p === 'openrouter') $('ex_vis_openrouter').value = info.visionModel || '';
+    const st = $('ex_st_' + p);
+    if (info.effectiveKeyCount > 0) {
+      st.className = info.enabled !== false ? 'st ok' : 'st warn';
+      st.textContent = info.enabled !== false
+        ? `READY (${info.effectiveKeyCount} key${info.effectiveKeyCount > 1 ? 's' : ''}${!info.apiKey && info.hasEnvFallback ? ' · env' : ''})`
+        : 'DISABLED';
+    } else {
+      st.className = 'st bad';
+      st.textContent = 'NOT SET';
+    }
+  }
+  const prov = d.providers || {};
+  for (const k of EXT_PROV_KEYS) {
+    const el = $('ex_p_' + k);
+    if (!el) continue;
+    const info = prov[k] || {};
+    el.value = info.value || '';
+    if (info.fromEnv && !info.value) el.placeholder = 'Configured in Railway env (leave blank to keep env)';
+  }
+  extCustomList = Array.isArray(d.custom) ? d.custom : [];
+  extRenderCustom();
+}
+async function extRefresh(silent = false) {
+  if (!appUnlocked) return;
+  try {
+    const r = await kmPost('/admin/api/external/get');
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('ex_ai_msg', r.data.error || 'Could not load external APIs', true);
+    }
+    extApplySnapshot(r.data);
+    if (extSubTab === 'cookies') ytRefresh(true);
+    if (!silent) toast('External APIs refreshed');
+  } catch (e) {
+    kmShowMsg('ex_ai_msg', 'Refresh failed: ' + (e.message || e), true);
+  }
+}
+async function extSaveAi() {
+  kmShowMsg('ex_ai_msg', '');
+  const payload = {
+    aiOrder: extAiOrder,
+    ai: {
+      gemini: {
+        enabled: !!$('ex_en_gemini').checked,
+        apiKey: $('ex_key_gemini').value.trim(),
+        model: $('ex_mod_gemini').value.trim(),
+        imageModel: $('ex_img_gemini').value.trim()
+      },
+      groq: {
+        enabled: !!$('ex_en_groq').checked,
+        apiKey: $('ex_key_groq').value.trim(),
+        model: $('ex_mod_groq').value.trim(),
+        llamaModel: $('ex_llama_groq').value.trim()
+      },
+      openrouter: {
+        enabled: !!$('ex_en_openrouter').checked,
+        apiKey: $('ex_key_openrouter').value.trim(),
+        model: $('ex_mod_openrouter').value.trim(),
+        visionModel: $('ex_vis_openrouter').value.trim()
+      }
+    }
+  };
+  $('ex_save_ai_btn').disabled = true;
+  try {
+    const r = await kmPost('/admin/api/external/ai/save', payload);
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('ex_ai_msg', r.data.error || 'Save failed', true);
+    }
+    extApplySnapshot(r.data);
+    kmShowMsg('ex_ai_msg', 'AI keys & fallback order saved! Active order: ' + extAiOrder.map(p => EXT_AI_LABELS[p]).join(' → '), false);
+    toast('AI settings saved');
+  } catch (e) {
+    kmShowMsg('ex_ai_msg', 'Save failed: ' + (e.message || e), true);
+  } finally {
+    $('ex_save_ai_btn').disabled = false;
+  }
+}
+async function extTestAi(provider) {
+  kmShowMsg('ex_ai_test_out', `Testing ${provider === 'chain' ? 'fallback chain' : provider}...`, false);
+  const btn = $('ex_test_chain_btn');
+  if (btn) btn.disabled = true;
+  try {
+    const r = await kmPost('/admin/api/external/ai/test', { provider, prompt: 'Reply with only: OK' });
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('ex_ai_test_out', `❌ Test failed: ${r.data.error || ('HTTP ' + r.status)}`, true);
+    }
+    const d = r.data;
+    const fb = d.fallback_used ? ' (fallback used!)' : '';
+    kmShowMsg('ex_ai_test_out', `✅ ${EXT_AI_LABELS[d.provider] || d.provider} [${d.model}] responded in ${d.ms} ms${fb}: "${d.answer}"`, false);
+  } catch (e) {
+    kmShowMsg('ex_ai_test_out', '❌ Test error: ' + (e.message || e), true);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+async function extSaveProviders() {
+  kmShowMsg('ex_p_msg', '');
+  const providers = {};
+  for (const k of EXT_PROV_KEYS) providers[k] = ($('ex_p_' + k)?.value || '').trim();
+  $('ex_save_prov_btn').disabled = true;
+  try {
+    const r = await kmPost('/admin/api/external/providers/save', { providers });
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('ex_p_msg', r.data.error || 'Failed to save provider keys', true);
+    }
+    extApplySnapshot(r.data);
+    kmShowMsg('ex_p_msg', 'External provider keys saved and applied live.', false);
+    toast('Provider keys saved');
+  } catch (e) {
+    kmShowMsg('ex_p_msg', 'Save failed: ' + (e.message || e), true);
+  } finally {
+    $('ex_save_prov_btn').disabled = false;
+  }
+}
+function extAuthHint() {
+  const t = $('ex_c_auth').value;
+  if (t === 'header') $('ex_c_authname').value = 'x-api-key';
+  else if (t === 'query') $('ex_c_authname').value = 'apikey';
+}
+function extResetCustom() {
+  $('ex_c_name').value = '';
+  $('ex_c_title').value = '';
+  $('ex_c_url').value = '';
+  $('ex_c_method').value = 'GET';
+  $('ex_c_auth').value = 'none';
+  $('ex_c_authname').value = 'apikey';
+  $('ex_c_key').value = '';
+  $('ex_c_desc').value = '';
+}
+async function extReloadToolsList() {
+  try {
+    const r = await apiFetch('/api/list');
+    const d = await r.json();
+    if (r.ok && Array.isArray(d.tools)) {
+      tools = d.tools;
+      homeDraw(); tchips(); tbuild(); docsDraw();
+    }
+  } catch {}
+}
+async function extCreateCustom() {
+  kmShowMsg('ex_c_msg', '');
+  const payload = {
+    name: $('ex_c_name').value.trim(),
+    title: $('ex_c_title').value.trim(),
+    url: $('ex_c_url').value.trim(),
+    method: $('ex_c_method').value,
+    authType: $('ex_c_auth').value,
+    authName: $('ex_c_authname').value.trim(),
+    apiKey: $('ex_c_key').value.trim(),
+    desc: $('ex_c_desc').value.trim()
+  };
+  if (!payload.name || !payload.url) return kmShowMsg('ex_c_msg', 'Endpoint Name aur External URL zaroori hain.', true);
+  $('ex_c_add_btn').disabled = true;
+  try {
+    const r = await kmPost('/admin/api/external/custom/create', payload);
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('ex_c_msg', r.data.error || 'Could not save external API', true);
+    }
+    extResetCustom();
+    await extRefresh(true);
+    await extReloadToolsList();
+    kmShowMsg('ex_c_msg', `Saved external API "/api/${r.data.item.name}".`, false);
+    toast('External API saved');
+  } catch (e) {
+    kmShowMsg('ex_c_msg', 'Save failed: ' + (e.message || e), true);
+  } finally {
+    $('ex_c_add_btn').disabled = false;
+  }
+}
+function extRenderCustom() {
+  $('ex_c_cnt').textContent = `${extCustomList.length} saved`;
+  if (!extCustomList.length) {
+    $('ex_c_list').innerHTML = '<p class="mu" style="font-size:14px;padding:10px 2px">Abhi koi custom external API add nahi ki gayi.</p>';
+    return;
+  }
+  $('ex_c_list').innerHTML = extCustomList.map(c => {
+    const editing = extEditCustomId === c.id;
+    const shown = extRevealedCustom.has(c.id);
+    const editBox = editing ? `
+      <div class="kedit">
+        <div class="two">
+          <div><label>ENDPOINT NAME *</label><input id="ec_name_${c.id}" value="${esc(c.name)}"></div>
+          <div><label>TITLE</label><input id="ec_title_${c.id}" value="${esc(c.title)}"></div>
+        </div>
+        <label>EXTERNAL URL TEMPLATE *</label>
+        <input id="ec_url_${c.id}" value="${esc(c.url)}">
+        <div class="two">
+          <div><label>METHOD</label><select id="ec_meth_${c.id}"><option value="GET" ${c.method === 'GET' ? 'selected' : ''}>GET</option><option value="POST" ${c.method === 'POST' ? 'selected' : ''}>POST</option></select></div>
+          <div><label>AUTH TYPE</label><select id="ec_auth_${c.id}">
+            <option value="none" ${c.authType === 'none' ? 'selected' : ''}>None / URL {key}</option>
+            <option value="query" ${c.authType === 'query' ? 'selected' : ''}>Query Param</option>
+            <option value="header" ${c.authType === 'header' ? 'selected' : ''}>Header</option>
+            <option value="bearer" ${c.authType === 'bearer' ? 'selected' : ''}>Bearer</option>
+          </select></div>
+        </div>
+        <div class="two">
+          <div><label>AUTH NAME</label><input id="ec_aname_${c.id}" value="${esc(c.authName || '')}"></div>
+          <div><label>EXTERNAL API KEY</label><input id="ec_key_${c.id}" value="${esc(c.apiKey || '')}"></div>
+        </div>
+        <label>DESCRIPTION</label>
+        <input id="ec_desc_${c.id}" value="${esc(c.desc || '')}">
+        <label class="chkrow"><input type="checkbox" id="ec_en_${c.id}" ${c.enabled ? 'checked' : ''}> Enabled</label>
+        <div class="acts" style="margin-top:12px">
+          <button class="btn sm" type="button" onclick="extSaveEditCustom('${c.id}')">💾 Save</button>
+          <button class="btn ghost sm" type="button" onclick="extEditCustomId=null;extRenderCustom()">Cancel</button>
+        </div>
+      </div>` : '';
+
+    return `<div class="card kcard ${editing ? 'editing' : ''}">
+      <div class="khead">
+        <div class="khead-l">
+          <b>${esc(c.title)}</b>
+          <span class="st ${c.enabled ? 'ok' : 'bad'}">${c.enabled ? 'ACTIVE' : 'DISABLED'}</span>
+          <span class="badge">${esc(c.method)}</span>
+          <span class="badge">/api/${esc(c.name)}</span>
+        </div>
+      </div>
+      <div class="kcode"><code>${esc(c.url)}</code><button class="btn ghost sm" type="button" onclick="cp(location.origin+'/api/${esc(c.name)}')">📋 Copy Endpoint</button></div>
+      ${c.apiKey ? `<div class="kmeta"><span>Key (${esc(c.authType)}): <code>${esc(shown ? c.apiKey : c.maskedKey)}</code></span><button class="btn ghost sm" style="padding:2px 8px;font-size:11px" type="button" onclick="extToggleCustomKey('${c.id}')">${shown ? '🙈 Hide' : '👁️ See'}</button></div>` : ''}
+      <div class="acts">
+        <button class="btn ghost sm" type="button" onclick="extTestCustom('${c.id}')">🧪 Test</button>
+        <button class="btn ghost sm" type="button" onclick="extEditCustomId=(extEditCustomId==='${c.id}'?null:'${c.id}');extRenderCustom()">${editing ? 'Close Edit' : '✏️ Edit'}</button>
+        <button class="btn danger sm" type="button" onclick="extDeleteCustom('${c.id}')">🗑️ Delete</button>
+      </div>
+      <div id="ec_out_${c.id}" class="km-msg hide" style="white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:12px"></div>
+      ${editBox}
+    </div>`;
+  }).join('');
+}
+function extToggleCustomKey(id) {
+  if (extRevealedCustom.has(id)) extRevealedCustom.delete(id); else extRevealedCustom.add(id);
+  extRenderCustom();
+}
+async function extSaveEditCustom(id) {
+  kmShowMsg('ex_c_msg', '');
+  const payload = {
+    id,
+    name: $('ec_name_' + id).value.trim(),
+    title: $('ec_title_' + id).value.trim(),
+    url: $('ec_url_' + id).value.trim(),
+    method: $('ec_meth_' + id).value,
+    authType: $('ec_auth_' + id).value,
+    authName: $('ec_aname_' + id).value.trim(),
+    apiKey: $('ec_key_' + id).value.trim(),
+    desc: $('ec_desc_' + id).value.trim(),
+    enabled: !!$('ec_en_' + id).checked
+  };
+  try {
+    const r = await kmPost('/admin/api/external/custom/update', payload);
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('ex_c_msg', r.data.error || 'Update failed', true);
+    }
+    extEditCustomId = null;
+    await extRefresh(true);
+    await extReloadToolsList();
+    toast('External API updated');
+  } catch (e) {
+    kmShowMsg('ex_c_msg', 'Update failed: ' + (e.message || e), true);
+  }
+}
+async function extDeleteCustom(id) {
+  const c = extCustomList.find(x => x.id === id);
+  if (!c || !confirm(`Delete external API "${c.name}"?`)) return;
+  try {
+    const r = await kmPost('/admin/api/external/custom/delete', { id });
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('ex_c_msg', r.data.error || 'Delete failed', true);
+    }
+    if (extEditCustomId === id) extEditCustomId = null;
+    await extRefresh(true);
+    await extReloadToolsList();
+    toast('External API deleted');
+  } catch (e) {
+    kmShowMsg('ex_c_msg', 'Delete failed: ' + (e.message || e), true);
+  }
+}
+async function extTestCustom(id) {
+  kmShowMsg('ec_out_' + id, 'Testing external API...', false);
+  try {
+    const r = await kmPost('/admin/api/external/custom/test', { id, q: 'test' });
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('ec_out_' + id, '❌ ' + (r.data.error || ('HTTP ' + r.status)), true);
+    }
+    kmShowMsg('ec_out_' + id, `✅ OK (${r.data.ms} ms)\n${r.data.preview || ''}`, false);
+  } catch (e) {
+    kmShowMsg('ec_out_' + id, '❌ ' + (e.message || e), true);
+  }
+}
+
+/* ---------- Merged YouTube Cookies Manager ---------- */
+function ytSetMode(m) {
+  ytMode = m;
+  document.querySelectorAll('#yt_tabs [data-ym]').forEach(s => s.classList.toggle('a', s.dataset.ym === m));
+  ['file', 'text', 'base64'].forEach(x => $('yt_mode_' + x).classList.toggle('hide', x !== m));
+  kmShowMsg('yt_msg', '');
+}
+function ytRenderStatus(d) {
+  const dot = $('yt_dot'), txt = $('yt_status_txt'), exp = $('yt_expiry');
+  $('yt_del_btn').disabled = !d.loaded;
+  if (!d.loaded) {
+    dot.className = 'yt-dot bad';
+    txt.textContent = 'Cookies Not Loaded';
+    exp.textContent = 'Expiry: --';
+    return;
+  }
+  if (d.expired) {
+    dot.className = 'yt-dot warn';
+    txt.textContent = 'Cookies Loaded (Expired)';
+  } else {
+    dot.className = 'yt-dot ok';
+    txt.textContent = 'Cookies Loaded';
+  }
+  exp.textContent = d.expires_at ? ('Expiry: ' + kmFmtDate(d.expires_at) + ' (' + d.expires_at + ')') : 'Expiry: Session cookies (no fixed expiry date)';
+}
+async function ytRefresh(silent = false) {
+  if (!appUnlocked) return;
+  try {
+    const r = await kmPost('/admin/api/yt-cookies/status');
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('yt_msg', r.data.error || 'Status check failed', true);
+    }
+    ytRenderStatus(r.data);
+    if (!silent) toast('Cookies status refreshed');
+  } catch (e) {
+    kmShowMsg('yt_msg', 'Status check failed: ' + (e.message || e), true);
+  }
+}
+async function ytUpload() {
+  kmShowMsg('yt_msg', '');
+  $('yt_save_btn').disabled = true;
+  try {
+    let r;
+    if (ytMode === 'file') {
+      const file = $('yt_file').files[0];
+      if (!file) { kmShowMsg('yt_msg', 'Pehle cookies.txt file select karein.', true); return; }
+      if (file.size > 512 * 1024) { kmShowMsg('yt_msg', 'File 512 KB se bari hai.', true); return; }
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('format', 'text');
+      const raw = await fetch('/admin/api/yt-cookies/upload', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'x-csrf-token': ownerCsrf },
+        body: fd,
+        cache: 'no-store'
+      });
+      const data = await raw.json().catch(() => ({ status: false, error: 'Invalid server response' }));
+      r = { ok: raw.ok && data.status !== false, status: raw.status, data };
+    } else if (ytMode === 'text') {
+      const text = $('yt_text').value.trim();
+      if (!text) { kmShowMsg('yt_msg', 'Cookies text paste karein.', true); return; }
+      r = await kmPost('/admin/api/yt-cookies/upload', { format: 'text', cookies: text });
+    } else {
+      const b64 = $('yt_b64').value.trim();
+      if (!b64) { kmShowMsg('yt_msg', 'Base64 string paste karein.', true); return; }
+      r = await kmPost('/admin/api/yt-cookies/upload', { format: 'base64', cookies: b64 });
+    }
+    if (!r.ok) {
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('yt_msg', r.data.error || 'Upload fail ho gaya.', true);
+    }
+    $('yt_file').value = '';
+    $('yt_text').value = '';
+    $('yt_b64').value = '';
+    ytRenderStatus(r.data);
+    kmShowMsg('yt_msg', 'YouTube cookies save aur load ho gayi hain.', false);
+    toast('YouTube cookies saved');
+  } catch (e) {
+    kmShowMsg('yt_msg', 'Upload failed: ' + (e.message || e), true);
+  } finally {
+    $('yt_save_btn').disabled = false;
+  }
+}
+async function ytDelete() {
+  if (!confirm('Saved YouTube cookies delete karein?')) return;
+  kmShowMsg('yt_msg', '');
+  $('yt_del_btn').disabled = true;
+  try {
+    const r = await kmPost('/admin/api/yt-cookies/delete');
+    if (!r.ok) {
+      $('yt_del_btn').disabled = false;
+      if (r.status === 401) return kmSessionExpired();
+      return kmShowMsg('yt_msg', r.data.error || 'Delete fail ho gaya.', true);
+    }
+    ytRenderStatus(r.data);
+    kmShowMsg('yt_msg', 'Cookies delete ho gayi hain.', false);
+    toast('Cookies deleted');
+  } catch (e) {
+    $('yt_del_btn').disabled = false;
+    kmShowMsg('yt_msg', 'Delete failed: ' + (e.message || e), true);
+  }
+}
+
+/* ---------- owner password login & boot ---------- */
+function showLocked(msg) {
+  appUnlocked = false;
+  clearInterval(dashTimer);
+  $('appMain').classList.add('hide');
+  $('tabbar').classList.add('hide');
+  $('dnav').classList.add('hide');
+  $('lockBtn').classList.add('hide');
+  $('keysHeaderBtn').classList.add('hide');
+  $('extHeaderBtn').classList.add('hide');
+  $('v_lock').classList.remove('hide');
+  const errEl = $('lockErr');
+  if (msg) { errEl.textContent = msg; errEl.classList.remove('hide'); }
+  else { errEl.textContent = ''; errEl.classList.add('hide'); }
+  fetch('/health', { cache: 'no-store' }).then(r => r.json()).then(h => {
+    if (h && h.status) { $('ldot').classList.remove('off'); $('ltxt').textContent = 'Service Online · Owner Menu Login'; }
+    else { $('ldot').classList.add('off'); $('ltxt').textContent = 'Service Offline'; }
+  }).catch(() => { $('ldot').classList.add('off'); $('ltxt').textContent = 'Service Unreachable'; });
+}
+function showApp() {
+  appUnlocked = true;
+  $('v_lock').classList.add('hide');
+  $('appMain').classList.remove('hide');
+  $('tabbar').classList.remove('hide');
+  $('dnav').classList.remove('hide');
+  $('lockBtn').classList.remove('hide');
+  $('keysHeaderBtn').classList.remove('hide');
+  $('extHeaderBtn').classList.remove('hide');
+}
+async function logoutOwner() {
+  try {
+    await fetch('/admin/api/auth/logout', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'x-csrf-token': ownerCsrf, 'Content-Type': 'application/json' },
+      body: '{}',
+      cache: 'no-store'
+    });
+  } catch {}
+  ownerCsrf = '';
+  ownerExpiresAt = null;
+  tools = [];
+  kmResetState();
+  if ($('lockPass')) $('lockPass').value = '';
+  showLocked('Logged out. Dobara login karne ke liye OWNER_MENU_PASSWORD darj karein.');
+}
+async function loginOwner() {
+  const password = ($('lockPass').value || '').trim();
+  if (!password) return showLocked('Pehle apna OWNER_MENU_PASSWORD darj karein.');
+  $('unlockBtn').disabled = true;
+  try {
+    const r = await fetch('/admin/api/auth/login', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+      cache: 'no-store'
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || d.status === false || !d.authenticated) {
+      return showLocked(d.error || ('Login failed (HTTP ' + r.status + ')'));
+    }
+    $('lockPass').value = '';
+    ownerCsrf = d.csrf || '';
+    ownerExpiresAt = d.expires_at || null;
+    await boot();
+  } catch (e) {
+    showLocked('Server se connection nahi ho saka: ' + (e.message || e));
+  } finally {
+    $('unlockBtn').disabled = false;
+  }
+}
+async function boot() {
+  try {
+    const meRes = await fetch('/admin/api/auth/me', { credentials: 'same-origin', cache: 'no-store' });
+    const me = await meRes.json().catch(() => ({}));
+    if (!meRes.ok || !me.authenticated) {
+      ownerCsrf = '';
+      ownerExpiresAt = null;
+      return showLocked(me.configured === false ? 'OWNER_MENU_PASSWORD server par set nahi hai. Railway Variables mein set karein.' : '');
+    }
+    ownerCsrf = me.csrf || '';
+    ownerExpiresAt = me.expires_at || null;
+    // Load tool list using Owner Session cookie (ignore stale optional override key if it fails)
+    let r = await apiFetch('/api/list');
+    if (r.status === 401 && key()) {
+      ls.set('axt_key', '');
+      r = await fetch('/api/list', { credentials: 'same-origin', cache: 'no-store' });
+    }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || d.status === false || !Array.isArray(d.tools)) {
+      return showLocked(d.error || ('Access denied (HTTP ' + r.status + ')'));
+    }
+    tools = d.tools;
+    showApp();
+    health();
+    homeDraw(); tchips(); tbuild(); docsDraw(); route();
+  } catch (e) {
+    showLocked('Server se connection nahi ho saka: ' + (e.message || e));
+  }
+}
+boot();
+</script>
+</body>
+</html>
